@@ -15,12 +15,13 @@ Use the backend explicitly requested by the user or indicated by their input (`.
 
 | Element | Chinese figure (`zh`) | English figure (`en`) |
 | --- | --- | --- |
-| Quantity label and supplied prose | Chinese, e.g. `时间`, `电流` | English, e.g. `time`, `current` |
-| Label with unit | `时间/ms`, `电流/kA` | `time (ms)`, `current (kA)` |
+| Quantity label and supplied prose | Chinese, e.g. `时间`, `电流` | English, e.g. `Time`, `Current` |
+| Label with unit | `时间/ms`, `电流/kA` | `Time (ms)`, `Current (kA)` |
 | Font for Chinese glyphs | SimSun (宋体) | SimSun if Chinese is explicitly retained |
 | Latin letters, numerals, units, ticks | Times New Roman | Times New Roman |
 
 - Chinese labels use `/` with **no adjacent spaces**. English labels use **one space** before ASCII parentheses. Use the same convention for X/Y/Z labels and colorbar labels.
+- English descriptive labels use **sentence case**: capitalize the initial letter, e.g. `Time (ms)`, `Current (kA)`, `Current density (A/m²)`. Do not apply title case to every word or lowercase the rest of the string. Preserve the supplied case of acronyms, scientific variable symbols/subscripts, math expressions and units (`RMS`, `t`, `$i_d$`, `kA`, `ms`). Apply this rule to axis and colorbar labels when creating, localizing or restyling descriptive labels.
 - Units remain upright standard symbols, with correct case (`kA`, `kV`, `ms`, `Hz`, `MW`), in both languages. Do not turn them into Chinese words or italic variables. Keep scientific variable symbols and subscripts semantically correct; math may use italic variables and upright units.
 - A dimensionless label without an explicit unit gets no trailing separator or empty parentheses. Preserve meaningful conventions such as `%` and `p.u.` when supplied.
 - Localize titles, legend prose, and annotations consistently; retain identifiers, equations, acronyms, phase letters, and symbols where scientifically appropriate. Translate only known quantities; do not invent meanings or units. Missing semantics need clarification or a reported warning.

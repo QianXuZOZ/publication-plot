@@ -16,7 +16,7 @@ label = pubfigLabel(quantityName, unit, language)
 
 Supported overrides include `Language`, `Width`, `Height`, `AspectRatio`, `FontName`, `CjkFontName`, `Interpreter`, `StrictTimes`, `FontSize`, `TitleFontSize`, `XLabelFontSize`, `YLabelFontSize`, `ZLabelFontSize`, `LegendFontSize`, `ColorbarFontSize`, `LineWidth`, `AxesLineWidth`, `MarkerSize`, `AddMarkers`, `Resolution`, `BackgroundColor`, and `Grid`. The optional fifth export argument `generatorPath` records the plotting script in the output README; pass `mfilename('fullpath')` from that script. Without it, the export helper records its own path.
 
-Default to Chinese (`zh`) and Python without asking. Explicit user choices override these defaults. Both backends' formatters default to `zh` and accept an explicit `en`, an already localized quantity name, and a known unit (or empty unit for dimensionless text). They never translate or infer scientific meaning. Examples: `时间/ms`, `电流/kA`; `time (ms)`, `current (kA)`.
+Default to Chinese (`zh`) and Python without asking. Explicit user choices override these defaults. Both backends' formatters default to `zh` and accept an explicit `en`, an already localized quantity name, and a known unit (or empty unit for dimensionless text). They never translate or infer scientific meaning. Examples: `时间/ms`, `电流/kA`; `Time (ms)`, `Current (kA)`.
 
 Python equivalents are `Config`, `publication_style`, `format_label`, `apply_style`, `validate`, and `export_figure`; read [python-workflow.md](python-workflow.md). The profile widths and palettes below apply to both backends.
 
@@ -100,3 +100,5 @@ MATLAB validation reapplies safe style settings and reports semantic warnings. P
 - If `exportgraphics` is unavailable, fall back to `print` with equivalent device and resolution settings.
 - Python SVG keeps editable text; recipients need the configured fonts. MATLAB SVG uses `print -dsvg -painters` for compatibility with releases where `exportgraphics` does not support SVG. Avoid tight export cropping that changes final physical dimensions.
 - Immediately maintain a README provenance entry in every output image directory with output filename and generating code path, preserving manual content and avoiding duplicate entries. Include previews and regenerated outputs.
+
+English descriptive axis and colorbar labels use sentence case: capitalize the initial letter, preserve the remaining supplied spelling, acronym/symbol case, and unit case. For example, `Time (ms)`, `Current (kA)`, `RMS current (kA)`.

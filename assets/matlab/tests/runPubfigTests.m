@@ -150,11 +150,11 @@ assert(isequal(after, before));
 end
 
 function testLabelFormatter()
-assert(strcmp(pubfigLabel('time', 'ms', 'en'), 'time (ms)'));
+assert(strcmp(pubfigLabel('time', 'ms', 'en'), 'Time (ms)'));
 assert(strcmp(pubfigLabel('时间', 'ms', 'zh'), '时间/ms'));
 assert(strcmp(pubfigLabel('电流', 'kA', 'zh'), '电流/kA'));
-assert(strcmp(pubfigLabel('current', 'kA', 'en'), 'current (kA)'));
-assert(strcmp(pubfigLabel('current', '', 'en'), 'current'));
+assert(strcmp(pubfigLabel('current', 'kA', 'en'), 'Current (kA)'));
+assert(strcmp(pubfigLabel('current', '', 'en'), 'Current'));
 assertThrows(@() pubfigLabel('time', 'ms', 'fr'), ...
     'pubfigLabel:UnsupportedLanguage');
 assert(strcmp(pubfigLabel('时间', 'ms'), '时间/ms'));

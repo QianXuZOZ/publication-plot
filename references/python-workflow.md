@@ -44,3 +44,5 @@ Call `export_figure` within the context. It defaults to SVG, PNG, PDF and also s
 Config defaults mirror MATLAB: 3.5 in × 0.62 aspect, 9 pt axes/labels, 10 pt title, 8 pt legend, 9 pt colorbar, 1.25 pt data lines, 0.75 pt axes, 5 pt enabled markers, grid off. All these controls are configurable with snake_case fields. Supported profile widths and frozen palette colors are shared in the style specification.
 
 Tick marks point inward. The rc context sets both X/Y tick directions to `in`; `apply_style` also sets `direction="in"` with `which="both"` on existing axes, including minor ticks. Tick numbers remain outside. Tick visibility, extra sides, and whether minor ticks are enabled remain unchanged.
+
+English descriptive axis and colorbar labels use sentence case: capitalize the initial letter, preserve the remaining supplied spelling, acronym/symbol case, and unit case. For example, `Time (ms)`, `Current (kA)`, `RMS current (kA)`.

@@ -24,7 +24,7 @@ class PublicationChecks(unittest.TestCase):
     def test_bilingual_labels(self):
         self.assertEqual(format_label("时间", "ms"), "时间/ms")
         self.assertEqual(format_label("电流", "kA", "zh"), "电流/kA")
-        self.assertEqual(format_label("time", "ms", "en"), "time (ms)")
+        self.assertEqual(format_label("time", "ms", "en"), "Time (ms)")
         self.assertEqual(format_label("比例", "", "zh"), "比例")
         self.assertEqual(format_label("速度", "m/s", "zh"), "速度/m/s")
         with self.assertRaises(ValueError):

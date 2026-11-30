@@ -1,7 +1,7 @@
 function label = pubfigLabel(name, unit, language)
 %PUBFIGLABEL Format an already-localized semantic name and optional unit.
-%   LABEL = PUBFIGLABEL(NAME, UNIT, LANGUAGE) preserves NAME and UNIT.
-%   English labels use 'name (unit)'; Chinese labels use 'name/unit'.
+%   English prose uses sentence case; unit and scientific symbol case is kept.
+%   English labels use 'Name (unit)'; Chinese labels use 'name/unit'.
 %   LANGUAGE defaults to 'zh'; use 'en' for English formatting.
 
 if nargin < 1
@@ -24,6 +24,11 @@ end
 if ~any(strcmp(language, {'en','zh'}))
     error('pubfigLabel:UnsupportedLanguage', ...
         'Unsupported language ''%s''. Use ''en'' or ''zh''.', language);
+end
+
+if strcmp(language, 'en') && name(1) >= 'a' && name(1) <= 'z' && ...
+        isempty(regexp(name, '^[A-Za-z](?:[_^].+)?$', 'once'))
+    name(1) = upper(name(1));
 end
 
 if isempty(unit)

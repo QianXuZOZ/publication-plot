@@ -155,11 +155,14 @@ def _language(language: str) -> str:
 
 
 def format_label(name: str, unit: str | None, language: str = "zh") -> str:
-    """Format explicit, already localized scientific text; never translate it."""
+    """Format localized labels; sentence-case English prose, preserve symbols."""
     _language(language)
     name = name.strip()
     if not name:
         raise ValueError("quantity name must not be empty")
+    if (language == "en" and re.match(r"^[a-z]", name)
+            and not re.fullmatch(r"[A-Za-z](?:[_^].+)?", name)):
+        name = name[0].upper() + name[1:]
     unit = (unit or "").strip()
     if not unit:
         return name
