@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "categorical": [
+    {
+      "name": "custom-glasbey",
+      "colors": [
+        "#0005E6",
+        "#FEA500",
+        "#F60507",
+        "#38A464",
+        "#CD84BD",
+        "#5A1000",
+        "#FF00CE",
+        "#086B84",
+        "#0054C1",
+        "#1F3400",
+        "#C89A69",
+        "#F64570"
+      ],
+      "source": "User reference image + colorcet-glasbey frozen catalog",
+      "family": "User reference / seeded Glasbey selection",
+      "metadata": {
+        "source_image": {
+          "filename": "codex-clipboard-07901964-c032-4bd1-bc4e-e4f99de38c8b.png",
+          "sha256": "5217d1e58b751614e81ed52250ab9b263a1c7cf86e0bf82dae845cfc9a73f860"
+        },
+        "candidate_pool": {
+          "catalog_file": "palette-catalog.json",
+          "palette_name": "colorcet-glasbey",
+          "palette_family": "Colorcet 3.2.1 / Glasbey",
+          "palette_source": "https://colorcet.holoviz.org/user_guide/Categorical.html",
+          "color_count": 256,
+          "ordered_colors_sha256": "7d3e1ac322904fc032ddc064ed0b63fdcec158b5d56c36b92f1ffc87059fa9b7",
+          "eligible_count_after_filters": 181
+        },
+        "selection": {
+          "algorithm": "Greedy farthest-point maximin; choose the eligible source color with the largest minimum distance to all colors already selected",
+          "color_space": "CIELAB, D65 illuminant, 2-degree observer",
+          "distance": "Euclidean CIE 1976 Delta E (Delta E 76) in Lab coordinates",
+          "anchor_colors_in_order": [
+            "#0005E6",
+            "#FEA500",
+            "#F60507",
+            "#38A464"
+          ],
+          "added_candidate_steps": [
+            {
+              "rank": 1,
+              "catalog_index_zero_based": 110,
+              "color": "#CD84BD",
+              "minimum_delta_e76_to_prior_set": 92.417213272
+            },
+            {
+              "rank": 2,
+              "catalog_index_zero_based": 152,
+              "color": "#5A1000",
+              "minimum_delta_e76_to_prior_set": 65.108517782
+            },
+            {
+              "rank": 3,
+              "catalog_index_zero_based": 47,
+              "color": "#FF00CE",
+              "minimum_delta_e76_to_prior_set": 58.913779609
+            },
+            {
+              "rank": 4,
+              "catalog_index_zero_based": 92,
+              "color": "#086B84",
+              "minimum_delta_e76_to_prior_set": 57.279229047
+            },
+            {
+              "rank": 5,
+              "catalog_index_zero_based": 111,
+              "color": "#0054C1",
+              "minimum_delta_e76_to_prior_set": 53.400775229
+            },
+            {
+              "rank": 6,
+              "catalog_index_zero_based": 125,
+              "color": "#1F3400",
+              "minimum_delta_e76_to_prior_set": 49.661974009
+            },
+            {
+              "rank": 7,
+              "catalog_index_zero_based": 52,
+              "color": "#C89A69",
+              "minimum_delta_e76_to_prior_set": 48.848210561
+            },
+            {
+              "rank": 8,
+              "catalog_index_zero_based": 231,
+              "color": "#F64570",
+              "minimum_delta_e76_to_prior_set": 47.95751281
+            }
+          ],
+          "candidate_filtering": {
+            "background": "#FFFFFF",
+            "minimum_wcag_contrast_ratio": 2.5,
+            "contrast_calculation": "1.05 / (relative_luminance + 0.05), using linearized sRGB and WCAG relative-luminance weights 0.2126, 0.7152, 0.0722",
+            "minimum_hsv_saturation": 0.35,
+            "saturation_calculation": "(max(R,G,B) - min(R,G,B)) / max(R,G,B) on normalized gamma-encoded sRGB; zero when max is zero",
+            "excluded": "Anchor matches and duplicate RGB colors are excluded; duplicate source colors keep their first catalog occurrence",
+            "interpolation": "None; additions are exact colors from the frozen Glasbey pool"
+          },
+          "tie_break": "Exact score ties select the first remaining candidate in original zero-based catalog order",
+          "conversion": {
+            "sRGB_transfer": "c / 12.92 for c <= 0.04045; ((c + 0.055) / 1.055) ** 2.4 otherwise",
+            "xyz_white_point": "D65, 2-degree reference white (0.95047, 1.0, 1.08883)",
+            "lab_piecewise_constants": {
+              "epsilon": 0.008856451679035631,
+              "kappa": 903.2962962962963
+            },
+            "implementation": "NumPy float64; standard sRGB-to-XYZ and CIELAB equations"
+          }
+        },
+        "limitations": [
+          "This palette has no color-vision-deficiency safety guarantee; the fixed anchors include red and green.",
+          "A contrast threshold against white does not guarantee legibility for every line width, background, display, or print process."
+        ]
+      }
+    }
+  ],
+  "aliases": [
+    {
+      "alias": "reference-glasbey",
+      "name": "custom-glasbey"
+    }
+  ]
+}

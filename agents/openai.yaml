@@ -1,0 +1,4 @@
+interface:
+  display_name: "科研出版绘图"
+  short_description: "Bilingual MATLAB and Python publication figures"
+  default_prompt: "Use $publication-plot to create Chinese publication figures with Python, recommend a palette for the chart characteristics (default ggsci-aaas), and export SVG, PNG, and PDF."

@@ -1,2 +1,120 @@
-# publication-plot
-Chinese/English MATLAB and Python publication plotting skill, adaptive scientific palettes, and SVG/PNG/PDF export.
+# Publication Plot
+
+用于 IEEE、MDPI 等论文图表的 MATLAB 与 Python/matplotlib 绘图规范和工具。默认使用中文标签、Python/matplotlib、`ggsci-aaas` 分类色板、向内刻度，以及宋体（中文）和 Times New Roman（拉丁字符、数字和单位）；新图默认导出 SVG、PNG、PDF。MATLAB 工作流也受支持。
+
+技能包含 **21 套分类色板**和 **8 张连续色图**。运行时直接读取冻结的调色板目录，不需要联网安装调色板包。原有 `colorblind`、`vivid`、`muted`、`monochrome` 保持不变；`ggsci-aaas` 默认色板来自期刊图表风格灵感，**不是期刊官方要求**。
+
+## 安装与调用
+
+1. 从 GitHub 下载并解压本仓库。
+2. 将包含 `SKILL.md` 的技能目录复制到 `~/.codex/skills/publication-plot`。无需执行 `git clone`。
+3. 在 Codex 中调用 `$publication-plot`，并说明要绘制或美化的图表。
+
+默认选项会直接使用，无需先选择语言、绘图后端或导出格式。每次作图前会根据图表类型、系列数量、背景和无障碍或印刷要求，先说明建议的色板及理由。用户指定的色板优先；未指定时分类数据默认用 `ggsci-aaas`，只有明确的图表要求才切换色板。连续标量图按数据含义选择顺序、发散或循环色图。已有图的语义颜色和色图会保留。
+
+Python 用户也可调用 `recommend_palette(...)` 获取色板建议、原因和容量提示；该函数只返回建议，不会修改图表。选择规则见 [色板推荐说明](references/palette-recommendations.md)。
+
+## 用法示例
+
+Python 运行依赖为 matplotlib 和 NumPy。项目集成时，将 `assets/python/pubfig.py`、`assets/palette-catalog.json` 与 `assets/palette-licenses/` 复制到项目的绘图辅助目录；把辅助目录加入 `PYTHONPATH` 或 `sys.path`。运行时无需单独安装 ggsci、Colorcet、cmcrameri 或 SciencePlots。
+
+MATLAB 集成时，将 `assets/matlab/` 中的辅助函数、`assets/palette-catalog.json` 和 `assets/palette-licenses/` 复制到项目的绘图辅助目录，并将该目录加入 MATLAB 路径。保留随附的色板来源和许可说明。
+
+- [Python/matplotlib 示例](examples/python_example.py)
+- [MATLAB 示例](examples/matlab_example.m)
+- [色板目录与来源](references/palettes.md)
+- [配色来源与许可说明](assets/palette-licenses/ATTRIBUTION.md)
+
+Python SVG 保留文字对象；PDF 在字体资源可用时嵌入字体。MATLAB 导出的 PDF 中，中文字符可能会转为轮廓。
+
+## 选择合适的色板
+
+分类色板用于彼此独立的曲线、条件和类别。连续色图用于有顺序的标量值，不能代替分类颜色。以下建议说明常见的起点；最终应检查目标图尺寸、底色和输出介质中的可辨性。
+
+### 21 套分类色板
+
+| 色板 | 建议场景 |
+| --- | --- |
+| `colorblind` | 通用分类曲线或分组图；沿用现有项目色彩约定时优先保留 |
+| `vivid` | 需要醒目颜色突出少量条件或主线 |
+| `muted` | 多面板或线条较密的图，适合较柔和的视觉层次 |
+| `monochrome` | 灰度打印，或需要用线型辅助区分的图 |
+| `tol-bright` | 白底上的少量高辨识度分类曲线 |
+| `tol-vibrant` | 需要较鲜明色彩对比的组间比较 |
+| `tol-muted` | 线条较多、希望整体色彩克制的多组比较 |
+| `tol-high-contrast` | 仅有少数关键组，需直接强调组间差异 |
+| `tol-light` | 面积较大、颜色有足够显示面积的区域图；避免用浅色画细线 |
+| `ggsci-npg` | 适合采用 NPG 风格配色的多组实验对照 |
+| `ggsci-aaas` | **默认分类色板**；适合常见曲线、实验条件和多面板比较 |
+| `ggsci-nejm` | 适合采用 NEJM 风格配色的临床或医学组间图 |
+| `ggsci-lancet` | 适合采用 Lancet 风格配色的多条件对照 |
+| `ggsci-jama` | 适合采用 JAMA 风格配色的少量重点组别 |
+| `brewer-dark2` | 适合在白底上区分离散组别的分类图 |
+| `brewer-set1` | 适合需要强区分度的分类曲线或点图 |
+| `brewer-set2` | 适合柔和配色的离散类别和较大色块 |
+| `brewer-paired` | 适合有成对类别（如处理组与对照组）的分组图 |
+| `brewer-accent` | 适合用少量类别作强调，或用较大色块展示分类 |
+| `colorcet-glasbey` | 适合十余种以上的离散点、区域或类别；类别太多时仍应避免叠画密集曲线 |
+| `custom-glasbey` | 适合需要保留指定的蓝、橙、红、绿前四个锚点并扩展到 12 类的场景 |
+
+`custom-glasbey` 的前四个颜色为 `#0005E6`、`#FEA500`、`#F60507`、`#38A464`，其余八色从冻结的 Glasbey 色表中筛选；选择记录见 [`assets/custom-palettes.json`](assets/custom-palettes.json)。它包含红绿锚点，不保证适合所有色觉缺陷观察者。其他色板也不应在未经检查时宣称对所有色觉缺陷和印刷条件都安全。
+
+### 8 张连续色图
+
+| 类型 | 色图 | 建议场景 |
+| --- | --- | --- |
+| 顺序 | `crameri-batlow` | 默认顺序图；表示由低到高的连续量，如温度或幅值 |
+| 顺序 | `colorcet-fire` | 强调高值热点的强度分布 |
+| 顺序 | `brewer-blues` | 需要蓝色系、单方向明暗变化的连续量 |
+| 发散 | `crameri-vik` | 围绕零点或其他有科学意义中心值的正负偏差 |
+| 发散 | `colorcet-coolwarm` | 需要暖冷两侧对照的偏差或差值场 |
+| 发散 | `brewer-rdbu` | 需要红蓝两侧表达正负方向的差值图 |
+| 循环 | `crameri-romao` | 相位、角度或方向等首尾相接的周期变量 |
+| 循环 | `colorcet-colorwheel` | 适合以色环展示的二维方向或周期角度 |
+
+发散图只在中心值有明确含义时使用；循环图的两端应代表相同或等价的数值。应用色图不会更改数据或归一化范围。
+
+## 色板预览
+
+下面的双语示例展示 `custom-glasbey` 的 12 种颜色。完整目录在各语言的分页预览中；每个面板使用相同的 6 条合成信号和坐标范围。
+
+| 中文 | English |
+| --- | --- |
+| ![custom-glasbey 中文预览](docs/gallery/custom-glasbey-zh.png) | ![custom-glasbey English preview](docs/gallery/custom-glasbey-en.png) |
+| [PDF](docs/gallery/custom-glasbey-zh.pdf) · [SVG](docs/gallery/custom-glasbey-zh.svg) | [PDF](docs/gallery/custom-glasbey-en.pdf) · [SVG](docs/gallery/custom-glasbey-en.svg) |
+
+<details>
+<summary>查看中文 21 套分类色板目录</summary>
+
+[合并 PDF](docs/gallery/all-palettes-zh.pdf)
+
+| 第 1 页 | 第 2 页 |
+| --- | --- |
+| ![中文色板第 1 页](docs/gallery/palettes-zh-01.png) | ![中文色板第 2 页](docs/gallery/palettes-zh-02.png) |
+| [PNG](docs/gallery/palettes-zh-01.png) · [SVG](docs/gallery/palettes-zh-01.svg) · [PDF](docs/gallery/palettes-zh-01.pdf) | [PNG](docs/gallery/palettes-zh-02.png) · [SVG](docs/gallery/palettes-zh-02.svg) · [PDF](docs/gallery/palettes-zh-02.pdf) |
+
+| 第 3 页 | 第 4 页 |
+| --- | --- |
+| ![中文色板第 3 页](docs/gallery/palettes-zh-03.png) | ![中文色板第 4 页](docs/gallery/palettes-zh-04.png) |
+| [PNG](docs/gallery/palettes-zh-03.png) · [SVG](docs/gallery/palettes-zh-03.svg) · [PDF](docs/gallery/palettes-zh-03.pdf) | [PNG](docs/gallery/palettes-zh-04.png) · [SVG](docs/gallery/palettes-zh-04.svg) · [PDF](docs/gallery/palettes-zh-04.pdf) |
+
+</details>
+
+<details>
+<summary>View the English 21-palette gallery</summary>
+
+[Combined PDF](docs/gallery/all-palettes-en.pdf)
+
+| Page 1 | Page 2 |
+| --- | --- |
+| ![English palette gallery page 1](docs/gallery/palettes-en-01.png) | ![English palette gallery page 2](docs/gallery/palettes-en-02.png) |
+| [PNG](docs/gallery/palettes-en-01.png) · [SVG](docs/gallery/palettes-en-01.svg) · [PDF](docs/gallery/palettes-en-01.pdf) | [PNG](docs/gallery/palettes-en-02.png) · [SVG](docs/gallery/palettes-en-02.svg) · [PDF](docs/gallery/palettes-en-02.pdf) |
+
+| Page 3 | Page 4 |
+| --- | --- |
+| ![English palette gallery page 3](docs/gallery/palettes-en-03.png) | ![English palette gallery page 4](docs/gallery/palettes-en-04.png) |
+| [PNG](docs/gallery/palettes-en-03.png) · [SVG](docs/gallery/palettes-en-03.svg) · [PDF](docs/gallery/palettes-en-03.pdf) | [PNG](docs/gallery/palettes-en-04.png) · [SVG](docs/gallery/palettes-en-04.svg) · [PDF](docs/gallery/palettes-en-04.pdf) |
+
+</details>
+
+每页的 PDF/SVG/PNG 可单独下载。全部图库图片的生成文件记录在 [docs/gallery/README.md](docs/gallery/README.md)，可通过 [`examples/draw_bilingual_gallery.py`](examples/draw_bilingual_gallery.py) 重新生成。
