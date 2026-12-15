@@ -162,6 +162,7 @@ class PublicationChecks(unittest.TestCase):
         with tempfile.TemporaryDirectory(prefix="pubfig-copy-") as folder:
             folder = Path(folder)
             shutil.copy2(helper, folder / helper.name)
+            shutil.copy2(helper.with_name("svg_fonts.py"), folder / "svg_fonts.py")
             shutil.copy2(catalog, folder / catalog.name)
             result = subprocess.run([sys.executable, "-c",
                 "from pubfig import get_palette,get_colormap; assert len(get_palette('npg'))==10; assert get_colormap('vik').N==256"],

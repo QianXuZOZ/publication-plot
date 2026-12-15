@@ -18,7 +18,7 @@ Python 用户也可调用 `recommend_palette(...)` 获取色板建议、原因�
 
 ## 用法示例
 
-Python 运行依赖为 matplotlib 和 NumPy。项目集成时，将 `assets/python/pubfig.py`、`assets/palette-catalog.json` 与 `assets/palette-licenses/` 复制到项目的绘图辅助目录；把辅助目录加入 `PYTHONPATH` 或 `sys.path`。运行时无需单独安装 ggsci、Colorcet、cmcrameri 或 SciencePlots。
+Python 运行依赖为 matplotlib 和 NumPy。项目集成时，将 `assets/python/pubfig.py`、`assets/python/svg_fonts.py`、`assets/palette-catalog.json` 与 `assets/palette-licenses/` 复制到项目的绘图辅助目录；把辅助目录加入 `PYTHONPATH` 或 `sys.path`。运行时无需单独安装 ggsci、Colorcet、cmcrameri 或 SciencePlots。
 
 MATLAB 集成时，将 `assets/matlab/` 中的辅助函数、`assets/palette-catalog.json` 和 `assets/palette-licenses/` 复制到项目的绘图辅助目录，并将该目录加入 MATLAB 路径。保留随附的色板来源和许可说明。
 
@@ -27,8 +27,17 @@ MATLAB 集成时，将 `assets/matlab/` 中的辅助函数、`assets/palette-cat
 - [色板目录与来源](references/palettes.md)
 - [配色来源与许可说明](assets/palette-licenses/ATTRIBUTION.md)
 
-Python SVG 保留文字对象；PDF 在字体资源可用时嵌入字体。MATLAB 导出的 PDF 中，中文字符可能会转为轮廓。
+Python SVG 保留可编辑文字对象；默认会对 SVG 应用安全的 Office 字体族声明，不会转路径或嵌入字体，接收设备仍需安装相应字体。该选项只处理 SVG，PNG 和 PDF 沿用原有 matplotlib 输出。PDF 在字体资源可用时嵌入字体。MATLAB 导出的 PDF 中，中文字符可能会转为轮廓。
 
+## Office SVG 字体兼容示例
+
+Python 导出的 SVG 默认启用 Office 字体族兼容处理。此处理只改写 SVG 中可安全处理的字体声明，PNG、PDF 等输出保持原有 matplotlib 渲染；不会把文字转成路径或把字体嵌入 SVG，接收设备仍需安装相应字体。
+
+本工作流收到的 Word 行为反馈包括：Office 对带引号的回退字体列表及 `SimSun` 别名处理不稳定；混合字体列表中的中文字体排在前面时，拉丁字符也可能被错误使用中文字体。因此，SVG 对安全的混合文本按连续字符段分别设置单一字体族，matplotlib 内部仍使用 `[Times New Roman, SimSun]` 以定位字体文件。这里记录的是既有用户反馈；当前示例没有经过 Word 或 PowerPoint 实测。
+
+脚本 [`examples/svg_office_demo.py`](examples/svg_office_demo.py) 输出同一科学曲线的[原始 SVG](docs/svg-office/mixed-science-raw.svg)和[兼容 SVG](docs/svg-office/mixed-science-office.svg)，并导出[PNG 参考图](docs/svg-office/mixed-science-office.png)和 PDF。另有[字体探针 PNG](docs/svg-office/typography-probe.png)、[原始探针 SVG](docs/svg-office/typography-probe-raw.svg)和[兼容探针 SVG](docs/svg-office/typography-probe.svg)，涵盖中英文单位、希腊字母、负号、科学计数、粗体、斜体、旋转、数学上下标和 Arial 字体。
+
+检查文字是否仍可编辑时，应查看 SVG XML 中的 `<text>`/`<tspan>` 与 `<path>` 节点；浏览器或 PNG 预览本身不能证明文字可编辑。Python 示例保留 SVG 文字节点。所测 MATLAB R2024b SVG 样例包含 0 个 `<text>` 和 36 个 `<path>`，并提示文字已转轮廓；该结论仅对应此 MATLAB 导出路径。更多限制、修复 CLI 和插入 Word/PPT 的人工检查步骤见 [Office SVG 说明](references/svg-office.md)。
 ## 选择合适的色板
 
 分类色板用于彼此独立的曲线、条件和类别。连续色图用于有顺序的标量值，不能代替分类颜色。以下建议说明常见的起点；最终应检查目标图尺寸、底色和输出介质中的可辨性。

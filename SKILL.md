@@ -77,8 +77,11 @@ The helper keeps configured semantic text sizes in manual mode and preserves tag
 
 ## Python integration
 
-Copy `assets/python/pubfig.py`, `assets/palette-catalog.json`, and the `assets/palette-licenses/` notices into the project's plotting-helper directory as needed; preserve local customizations. Put the catalog alongside copied `pubfig.py`. Apply `publication_style(cfg)` before creating artists, then call `apply_style`, `validate`, and `export_figure` after setting labels. `format_label` applies the shared unit convention. Detailed runnable integration is in the Python reference.
+Copy `assets/python/pubfig.py` and `assets/python/svg_fonts.py`, `assets/palette-catalog.json`, and the `assets/palette-licenses/` notices into the project's plotting-helper directory as needed; preserve local customizations. Put the catalog alongside the copied helpers. Apply `publication_style(cfg)` before creating artists, then call `apply_style`, `validate`, and `export_figure` after setting labels. `format_label` applies the shared unit convention. Detailed runnable integration is in the Python reference.
 
+## Office-compatible SVG
+
+Python SVG export uses Office-compatible font-family declarations by default. Matplotlib keeps its internal font stack (`Times New Roman`, `SimSun`); SVG output can use the localized CJK family name `宋体` and a single family name per safe text run. Only SVG is post-processed. Set `Config(svg_office_compatible=False)` to keep raw matplotlib SVG. See [references/svg-office.md](references/svg-office.md) for mixed-script behavior, limitations, manual Word/PowerPoint validation, and the standalone repair CLI.
 ## Verify and deliver
 
 Validate typography, dimensions, labels/units, line visibility, and layout at final size. Inspect an exported preview when execution is available, including Chinese glyphs, upright Latin units, minus signs, superscripts, legends, and label clipping. Confirm requested files exist. Separate safe style repairs from semantic warnings; never fabricate scientific content to eliminate a warning. If the backend is unavailable, state that runtime/visual QA was not performed.

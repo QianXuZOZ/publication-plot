@@ -49,7 +49,37 @@ for k = 1:numel(formats)
         exportWithPrint(fig, outputFile, format, cfg);
     end
     updateImageReadme(folder, outputFile, generatorPath);
+    if strcmp(format, 'svg')
+        warnIfSvgTextOutlined(outputFile);
+    end
     files(k) = string(outputFile);
+end
+end
+
+function warnIfSvgTextOutlined(outputFile)
+% MATLAB's SVG writer can emit glyph outlines as paths instead of text.
+% Only inspect font-styled path groups so data-curve paths do not trigger this warning.
+try
+    svg = fileread(outputFile);
+catch
+    return;
+end
+
+hasEditableText = ~isempty(regexp(svg, '<text(?:\s|>)', 'once'));
+hasFontOutlineGroup = ~isempty(regexp(svg, ...
+    '<g\s[^>]*font-family[^>]*>\s*<path', 'once'));
+if hasFontOutlineGroup && hasEditableText
+    warning('pubfigExport:SvgTextOutlined', ...
+        ['MATLAB SVG export contains font-styled path outlines alongside editable ' ...
+         '<text> elements. Outlined text runs may not remain editable in Office; ' ...
+         'exported bytes were left unchanged: %s'], ...
+        outputFile);
+elseif hasFontOutlineGroup
+    warning('pubfigExport:SvgTextOutlined', ...
+        ['MATLAB SVG export contains font-styled path outlines and no editable ' ...
+         '<text> elements. Text may not remain editable in Office; exported bytes ' ...
+         'were left unchanged: %s'], ...
+        outputFile);
 end
 end
 

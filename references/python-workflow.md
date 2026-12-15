@@ -1,6 +1,6 @@
 # Python / matplotlib workflow
 
-The bundled `assets/python/pubfig.py` uses matplotlib and its existing numpy dependency, plus the standard library. Copy `assets/palette-catalog.json` alongside the helper and retain the palette license notices; third-party palette packages are not needed at runtime. Use an existing project environment when possible. Python is the default backend; figures default to Chinese (`zh`) without a language question. Export SVG, PNG and PDF for each figure unless the user explicitly requests other formats.
+The bundled `assets/python/pubfig.py` uses matplotlib and NumPy, plus the standard library. Copy `assets/python/pubfig.py` and `assets/python/svg_fonts.py`, `assets/palette-catalog.json`, and the `assets/palette-licenses/` notices into the project helper directory; preserve local customizations. Put the catalog alongside the helpers. Third-party palette packages are not needed at runtime. Use an existing project environment when possible. Python is the default backend; figures default to Chinese (`zh`) without a language question. Export SVG, PNG and PDF for each figure unless the user explicitly requests other formats.
 
 ## Integration
 
@@ -29,6 +29,13 @@ For English use `language="en"`, `format_label("time", "ms", "en")`, and `format
 
 For added curves use `Config(palette="tol-bright")` or another categorical name from [palettes.md](palettes.md). `get_palette("ggsci-npg", n=4)` returns a discrete subset; `get_colormap("crameri-vik-r", n=256)` returns a reversed continuous map. These APIs reject cross-kind use. An explicit scalar map, its normalization and data remain unchanged by `apply_style`.
 
+## Office-compatible SVG export
+
+`Config(svg_office_compatible=True)` is the default. `export_figure` post-processes SVG only; PNG, PDF, EPS and TIFF rendering is unchanged. Matplotlib keeps its internal font stack (`Times New Roman`, `SimSun`), while the Office-facing SVG can request the localized CJK family name `宋体` and a single family name per safe run.
+
+Plain mixed-script text is divided into contiguous CJK and Latin `tspan` runs without changing characters. The helper does not add `xml:lang`, force bold weight, or convert text to paths. It respects custom family names and `gid='pubfig-preserve'`; complex math and existing `tspan` structures are retained when they cannot be changed safely, with a warning when applicable.
+
+Run `python examples/svg_office_demo.py` to generate a same-figure raw/normalized comparison and typography probe. The PNG is the matplotlib reference. This example has not been checked in Word or PowerPoint; see [svg-office.md](svg-office.md) for manual insertion steps and the existing-file repair CLI.
 ## Fonts and math
 
 The family stack is `["Times New Roman", "SimSun"]`: matplotlib uses the Latin font where glyphs exist and the Chinese font for CJK glyphs. Use the same stack for labels, legend text, and annotations; do not set an entire mixed label to SimSun. Normal unit strings remain upright. Mathtext uses Times Roman/Italic/Bold through custom font settings; write units inside formula text as `\mathrm{...}`. Full external LaTeX is disabled by default. Colorbar labels use `format_label` too.
@@ -39,7 +46,7 @@ The family stack is `["Times New Roman", "SimSun"]`: matplotlib uses the Latin f
 
 `publication_style` uses a temporary rc context, setting the profile, typography, and color cycle before artists are created. `apply_style` adjusts existing axes/text and ordinary Line2D curves; it leaves data arrays, limits, scales, positions, images, collections, bar colors, scalar colormaps, and statistical quantities untouched. Style complex chart series explicitly at creation using `cfg.colors` where scientifically appropriate. Mark semantic text/artists/axes with `gid="pubfig-preserve"` to retain their local style. Legend handles inherit source curve styles.
 
-Call `export_figure` within the context. It defaults to SVG, PNG, PDF and also supports EPS and TIF/TIFF. It embeds TrueType fonts in PDF/PS where supported and preserves text nodes in SVG. SVG text requires the fonts on the recipient's system. Exports keep the exact configured canvas size (`bbox_inches=None`); fix crowded layouts before export rather than using tight cropping to change publication dimensions. Use constrained layout or explicit margins. The helper writes provenance to README immediately after each export and replaces its own matching entry on regeneration.
+Call `export_figure` within the context. It defaults to SVG, PNG, PDF and also supports EPS and TIF/TIFF. It embeds TrueType fonts in PDF/PS where supported and preserves text nodes in SVG. The default Office option adjusts safe font-family declarations in SVG only; recipients still need the requested fonts installed. Exports keep the exact configured canvas size (`bbox_inches=None`); fix crowded layouts before export rather than using tight cropping to change publication dimensions. Use constrained layout or explicit margins. The helper writes provenance to README immediately after each export and replaces its own matching entry on regeneration.
 
 Config defaults mirror MATLAB: 3.5 in × 0.62 aspect, 9 pt axes/labels, 10 pt title, 8 pt legend, 9 pt colorbar, 1.25 pt data lines, 0.75 pt axes, 5 pt enabled markers, grid off. All these controls are configurable with snake_case fields. Supported profile widths and frozen palette colors are shared in the style specification.
 

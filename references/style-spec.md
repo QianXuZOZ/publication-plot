@@ -61,7 +61,7 @@ Keep text at its configured point size when switching profiles. Do not scale ras
 
 The default categorical palette is `ggsci-aaas`. Before drawing, give a concrete palette recommendation using [palette-recommendations.md](palette-recommendations.md); preserve explicit choices and existing semantic colors.
 
-The shared `assets/palette-catalog.json` is the source of truth for both backends: 21 categorical palettes and 8 continuous maps. [palettes.md](palettes.md) lists all names, counts, aliases, sources and API usage. Copy the JSON alongside project helpers and retain its license notices. The four original categorical palettes below are unchanged; `tol-muted` is separate from legacy `muted`. User-anchored `custom-glasbey` provides 12 colors. Continuous maps are explicitly applied to scalar data and are never installed automatically during style application.
+The shared `assets/palette-catalog.json` is the source of truth for both backends: 21 categorical palettes and 8 continuous maps. [palettes.md](palettes.md) lists all names, counts, aliases, sources and API usage. For Python projects, copy `assets/python/pubfig.py` and `assets/python/svg_fonts.py`, the JSON catalog, and `assets/palette-licenses/`; keep the catalog beside the helpers. The four original categorical palettes below are unchanged; `tol-muted` is separate from legacy `muted`. User-anchored `custom-glasbey` provides 12 colors. Continuous maps are explicitly applied to scalar data and are never installed automatically during style application.
 
 - `colorblind`: `#0072B2 #D55E00 #009E73 #CC79A7 #E69F00 #56B4E9 #000000 #F0E442`
 - `vivid`: `#0072BD #D95319 #EDB120 #7E2F8E #77AC30 #4DBEEE #A2142F`
@@ -98,7 +98,7 @@ MATLAB validation reapplies safe style settings and reports semantic warnings. P
 - PNG and TIFF: export at the configured resolution, 600 dpi by default.
 - Set figure and paper dimensions before export and use a white background.
 - If `exportgraphics` is unavailable, fall back to `print` with equivalent device and resolution settings.
-- Python SVG keeps editable text; recipients need the configured fonts. MATLAB SVG uses `print -dsvg -painters` for compatibility with releases where `exportgraphics` does not support SVG. Avoid tight export cropping that changes final physical dimensions.
+- Python SVG keeps editable text and defaults to safe Office-oriented font-family declarations; recipients need the configured fonts. `Config(svg_office_compatible=False)` preserves raw matplotlib SVG. The postprocessor touches SVG only, leaves PNG/PDF/EPS/TIFF routes unchanged, and preserves unsafe or complex text structures with warnings. For the localized CJK family name and repair CLI, read [svg-office.md](svg-office.md). MATLAB SVG uses `print -dsvg -painters` for compatibility with releases where `exportgraphics` does not support SVG. Avoid tight export cropping that changes final physical dimensions.
 - Immediately maintain a README provenance entry in every output image directory with output filename and generating code path, preserving manual content and avoiding duplicate entries. Include previews and regenerated outputs.
 
 English descriptive axis and colorbar labels use sentence case: capitalize the initial letter, preserve the remaining supplied spelling, acronym/symbol case, and unit case. For example, `Time (ms)`, `Current (kA)`, `RMS current (kA)`.

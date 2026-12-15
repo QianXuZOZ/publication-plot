@@ -13,6 +13,10 @@ from matplotlib import font_manager
 from matplotlib.text import Text
 from matplotlib.colors import ListedColormap
 import numpy as np
+if __package__:
+    from .svg_fonts import SVGFontWarning, normalize_svg_fonts
+else:
+    from svg_fonts import SVGFontWarning, normalize_svg_fonts
 
 
 WIDTHS = {"ieee-column": 3.5, "ieee-wide": 7.16,
@@ -192,9 +196,12 @@ class Config:
     add_markers: bool = False
     resolution: int = 600
     grid: bool = False
+    svg_office_compatible: bool = True
 
     def __post_init__(self):
         _language(self.language)
+        if not isinstance(self.svg_office_compatible, bool):
+            raise ValueError("svg_office_compatible must be a bool")
         if self.profile not in WIDTHS:
             raise ValueError("unknown publication profile")
         get_palette(self.palette)
@@ -398,5 +405,7 @@ def export_figure(fig, base_path, cfg: Config, formats=("svg", "png", "pdf"), *,
             fig.savefig(output, format=fmt, dpi=cfg.resolution,
                         facecolor="white", bbox_inches=None)
             _record_provenance(output, generator or __file__)
+            if fmt == "svg" and cfg.svg_office_compatible:
+                normalize_svg_fonts(output, latin_font=cfg.latin_font, cjk_font=cfg.cjk_font)
             paths.append(output)
     return paths

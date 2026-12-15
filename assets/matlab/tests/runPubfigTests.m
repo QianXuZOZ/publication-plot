@@ -15,6 +15,7 @@ testPaletteCatalog();
 testColormapPreservation();
 testLabelFormatter();
 testLineAndExport(outputDir);
+testSvgTextOutlineWarning(outputDir);
 testMarkerToggle();
 testMixedCharts();
 testCjkFallback();
@@ -209,6 +210,37 @@ pubfigExport(fig, basePath, cfg, 'png', generatorPath);
 readmeText = fileread(readmePath);
 marker = '<!-- pubfig-generated-image: line-export.png -->';
 assert(numel(strfind(readmeText, marker)) == 1); %#ok<STREMP>
+end
+
+function testSvgTextOutlineWarning(outputDir)
+fig = figure('Visible', 'off');
+cleanup = onCleanup(@() close(fig)); %#ok<NASGU>
+plot(1:4, [1 3 2 4]);
+chineseTime = char([hex2dec('65F6') hex2dec('95F4')]);
+xlabel([chineseTime '/time (ms)']);
+cfg = pubfigConfig('ieee-column', 'colorblind', 'Language', 'zh', ...
+    'FontName', 'Times New Roman', 'CjkFontName', 'SimSun');
+lastwarn('');
+files = pubfigExport(fig, fullfile(outputDir, 'svg-outlined-text'), ...
+    cfg, 'svg', mfilename('fullpath'));
+[~, warningId] = lastwarn;
+assert(strcmp(warningId, 'pubfigExport:SvgTextOutlined'));
+svg = fileread(files(1));
+assert(~isempty(regexp(svg, ...
+    '<g\s[^>]*font-family[^>]*>\s*<path', 'once')));
+
+figNoText = figure('Visible', 'off');
+cleanupNoText = onCleanup(@() close(figNoText)); %#ok<NASGU>
+ax = axes(figNoText);
+plot(ax, 1:4, [1 3 2 4]);
+axis(ax, 'off');
+lastwarn('');
+filesNoText = pubfigExport(figNoText, fullfile(outputDir, 'svg-paths-only'), ...
+    cfg, 'svg', mfilename('fullpath'));
+[~, warningIdNoText] = lastwarn;
+assert(~strcmp(warningIdNoText, 'pubfigExport:SvgTextOutlined'));
+svgNoText = fileread(filesNoText(1));
+assert(~isempty(regexp(svgNoText, '<path', 'once')));
 end
 
 function testMarkerToggle()
