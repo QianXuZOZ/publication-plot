@@ -16,3 +16,5 @@ export function performs no artist styling, geometry changes or canvas resizing.
 Font processing remains SVG-only. Clip processing defaults to `preserve`.
 
 `svg_math.py` supplies the optional math-only SVG renderer adapter and conservative marked legacy formula repair. The diagram defaults to STIX equations and math-only outlines; data plotting keeps its original math defaults.
+
+`svg_nowrap.py` implements independent, opt-in SVG-only Word Joiner insertion for safe single-line editable labels. `svg_visio_no_wrap=False` is the default in both skills; apply it only on explicit request, after SVG fonts and clips. No source, PDF or PNG text is changed.

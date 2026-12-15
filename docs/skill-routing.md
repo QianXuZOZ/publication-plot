@@ -43,3 +43,5 @@ installed skill import from a sibling installation or the checkout's `shared/`.
 No fonts are distributed. Install the requested fonts separately and report
 missing glyph/font fallbacks. Browser/Office/Visio acceptance remains a separate
 check from XML structure and geometry invariants.
+
+Both skills share the explicit `svg_visio_no_wrap=False` default. Only an explicit user request for preventing automatic text line breaks enables the SVG-only Word Joiner pass; generic Office/Visio compatibility does not imply it.

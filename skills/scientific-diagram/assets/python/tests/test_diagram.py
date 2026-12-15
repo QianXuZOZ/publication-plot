@@ -31,6 +31,9 @@ class DiagramTests(unittest.TestCase):
         self.assertEqual((cfg.kind, cfg.language), ("diagram", "zh"))
         self.assertEqual((cfg.width, cfg.height), (3.5, 2.5))
         self.assertEqual(cfg.svg_clip_mode, "preserve")
+        self.assertFalse(cfg.svg_visio_no_wrap)
+        with self.assertRaises(ValueError):
+            DiagramConfig(svg_visio_no_wrap="yes")
         with self.assertRaises(ValueError):
             DiagramConfig(kind="network")
         with self.assertRaises(ValueError):
@@ -177,11 +180,15 @@ class DiagramTests(unittest.TestCase):
             export_diagram(fig, "unused", DiagramConfig(svg_office_compatible=True), formats=("svg",))
         self.assertIs(export_files.call_args.kwargs["svg_office_compatible"], True)
         self.assertEqual(export_files.call_args.kwargs["svg_clip_mode"], "preserve")
+        self.assertFalse(export_files.call_args.kwargs["svg_visio_no_wrap"])
+        with mock.patch("figure_io.export_files", return_value=[]) as export_files:
+            export_diagram(fig, "unused", DiagramConfig(svg_visio_no_wrap=True), formats=("svg",))
+        self.assertTrue(export_files.call_args.kwargs["svg_visio_no_wrap"])
 
     def test_helpers_run_from_a_standalone_copied_directory(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
-            for name in ("diagram.py", "figure_io.py", "svg_fonts.py", "svg_clips.py", "svg_math.py"):
+            for name in ("diagram.py", "figure_io.py", "svg_fonts.py", "svg_clips.py", "svg_math.py", "svg_nowrap.py"):
                 shutil.copy2(ASSET_DIR / name, target / name)
             env = os.environ.copy()
             env.pop("PYTHONPATH", None)

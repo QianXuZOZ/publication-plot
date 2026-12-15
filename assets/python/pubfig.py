@@ -202,9 +202,12 @@ class Config:
     svg_clip_mode: str = "preserve"
     svg_math_mode: str = "text"
     math_fontset: str = "custom"
+    svg_visio_no_wrap: bool = False
 
     def __post_init__(self):
         _language(self.language)
+        if not isinstance(self.svg_visio_no_wrap, bool):
+            raise ValueError("svg_visio_no_wrap must be a bool")
         if self.svg_math_mode not in {"text", "path", "all_path"}:
             raise ValueError("svg_math_mode must be text, path or all_path")
         if self.math_fontset not in {"custom", "stix", "stixsans", "dejavuserif", "dejavusans", "cm"}:
@@ -404,4 +407,5 @@ def export_figure(fig, base_path, cfg: Config, formats=("svg", "png", "pdf"), *,
                             generator=generator or __file__, facecolor="white" if restyle else None,
                             svg_office_compatible=cfg.svg_office_compatible,
                             latin_font=cfg.latin_font, cjk_font=cfg.cjk_font,
-                            svg_clip_mode=cfg.svg_clip_mode, svg_math_mode=cfg.svg_math_mode)
+                            svg_clip_mode=cfg.svg_clip_mode, svg_math_mode=cfg.svg_math_mode,
+                            svg_visio_no_wrap=cfg.svg_visio_no_wrap)

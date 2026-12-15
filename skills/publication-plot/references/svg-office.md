@@ -132,3 +132,9 @@ and conversion to Office drawing shapes needs separate validation.
 ## Selective equation outlines
 
 The font normalizer still never outlines text. The shared SVG exporter separately supports `svg_math_mode="text"` (data default), `"path"` (math-only), and `"all_path"`. Choose `math_fontset="stix"` independently of the ordinary Latin font. MathText renderer calls are outlined in path mode; prose in the same MathText call is also outlined, so use separate text artists for editable prose. The historical adapter in `svg_math.py` only processes explicitly positioned, marked Matplotlib equations; it does not infer math from generic tspans or replace missing fonts. TeX remains subject to Matplotlib's native renderer behavior.
+
+## Opt-in Visio no-wrap
+
+Set `Config(svg_visio_no_wrap=True)` **only on an explicit request** to prevent automatic line breaks. The default is False, including when Office SVG compatibility is enabled. After font and clip handling, `svg_nowrap.py` inserts U+2060 Word Joiner between characters of safe single-line Latin/Han labels, including unpositioned inline tspan font-run boundaries. It preserves coordinates, paths, font attributes, marked equations, explicit multiline text, protected subtrees, and complex text it cannot prove safe; it reports skipped objects and is idempotent. The option does not change source artists, PDF, PNG, or other formats. All-path SVG does not need this pass. Invisible characters can affect copy, search, ligatures or text measurement; inspect the target application.
+
+Existing SVG: `python assets/python/svg_nowrap.py input.svg --output output_nowrap.svg`. Use `--in-place` only when explicitly replacing the input. The library API `normalize_svg_nowrap(svg_path, output_path=...)` returns inserted joiner and skipped-object counts. This is a compatibility workaround, not a guarantee for all Visio versions.

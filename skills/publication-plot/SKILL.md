@@ -82,7 +82,7 @@ The helper keeps configured semantic text sizes in manual mode and preserves tag
 
 ## Python integration
 
-Copy `assets/python/pubfig.py`, `figure_io.py`, `svg_fonts.py`, `svg_clips.py`, and `svg_math.py`, plus `assets/palette-catalog.json` and the `assets/palette-licenses/` notices into the project's plotting-helper directory as needed; preserve local customizations. Put the catalog alongside the copied helpers. Apply `publication_style(cfg)` before creating artists, then call `apply_style`, `validate`, and `export_figure` after setting labels. `format_label` applies the shared unit convention. Detailed runnable integration is in the Python reference.
+Copy `assets/python/pubfig.py`, `figure_io.py`, `svg_fonts.py`, `svg_clips.py`, `svg_math.py`, and `svg_nowrap.py`, plus `assets/palette-catalog.json` and the `assets/palette-licenses/` notices into the project's plotting-helper directory as needed; preserve local customizations. Put the catalog alongside the copied helpers. Apply `publication_style(cfg)` before creating artists, then call `apply_style`, `validate`, and `export_figure` after setting labels. `format_label` applies the shared unit convention. Detailed runnable integration is in the Python reference.
 
 `export_figure(..., restyle=False)` only exports the already styled figure and
 applies configured SVG compatibility. It preserves canvas, background, fonts,
@@ -104,3 +104,9 @@ Report the selected backend/language, main plotting-only changes, output paths, 
 ### SVG math portability
 
 For formulas with hats, dots, superscripts or fractions, select `Config(svg_math_mode="path", math_fontset="stix")` to retain ordinary text and outline mathematical glyphs. The data helper keeps its existing `text` and `custom` defaults for backward compatibility. Separate plain prose and MathText artists when mixed text must remain editable.
+
+### Explicit Visio no-wrap request
+
+- Enable Visio text no-wrap only when the user explicitly requests 防换行 / no-wrap / preventing automatic line breaks. Keep `svg_visio_no_wrap=False` otherwise, even for an Office/Visio-compatible SVG. When explicitly requested set `svg_visio_no_wrap=True`; insert U+2060 Word Joiner only in safe editable single-line labels at SVG export, after font normalization. Do not insert invisible characters into source labels, PDF or PNG. Preserve marked equations, positioned text, explicit multiline labels and protected elements. Report skipped text and note that copy/search and target-app behavior can differ.
+
+For an existing SVG, use the optional `assets/python/svg_nowrap.py` CLI with `--output` for a separate copy. See [Office SVG reference](references/svg-office.md).

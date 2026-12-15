@@ -6,7 +6,7 @@
 已有脚本调用方式保持不变。需要只导出已有排版时，可使用
 `export_figure(fig, path, cfg, restyle=False)`；默认仍重用原有数据图样式。
 复制 Python helper 时需要一起复制 `pubfig.py`、`figure_io.py`、
-`svg_fonts.py`、`svg_clips.py` 和配色目录及许可文件。
+`svg_fonts.py`、`svg_clips.py`、`svg_math.py`、`svg_nowrap.py` 和配色目录及许可文件。
 
 用于 IEEE、MDPI 等论文图表的 MATLAB 与 Python/matplotlib 绘图规范和工具。默认使用中文标签、Python/matplotlib、`ggsci-aaas` 分类色板、向内刻度，以及宋体（中文）和 Times New Roman（拉丁字符、数字和单位）；新图默认导出 SVG、PNG、PDF。MATLAB 工作流也受支持。
 
@@ -26,7 +26,7 @@ Python 用户也可调用 `recommend_palette(...)` 获取色板建议、原因�
 
 ## 用法示例
 
-Python 运行依赖为 matplotlib 和 NumPy。项目集成时，将 `assets/python/pubfig.py`、`figure_io.py`、`svg_fonts.py`、`svg_clips.py`、`assets/palette-catalog.json` 与 `assets/palette-licenses/` 复制到项目的绘图辅助目录；把辅助目录加入 `PYTHONPATH` 或 `sys.path`。运行时无需单独安装 ggsci、Colorcet、cmcrameri 或 SciencePlots。
+Python 运行依赖为 matplotlib 和 NumPy。项目集成时，将 `assets/python/pubfig.py`、`figure_io.py`、`svg_fonts.py`、`svg_clips.py`、`svg_math.py`、`svg_nowrap.py`、`assets/palette-catalog.json` 与 `assets/palette-licenses/` 复制到项目的绘图辅助目录；把辅助目录加入 `PYTHONPATH` 或 `sys.path`。运行时无需单独安装 ggsci、Colorcet、cmcrameri 或 SciencePlots。
 
 MATLAB 集成时，将 `assets/matlab/` 中的辅助函数、`assets/palette-catalog.json` 和 `assets/palette-licenses/` 复制到项目的绘图辅助目录，并将该目录加入 MATLAB 路径。保留随附的色板来源和许可说明。
 
@@ -139,3 +139,15 @@ Python 导出的 SVG 默认启用 Office 字体族兼容处理。此处理只改
 每页的 PDF/SVG/PNG 可单独下载。全部图库图片的生成文件记录在 [docs/gallery/README.md](docs/gallery/README.md)，可通过 [`examples/draw_bilingual_gallery.py`](examples/draw_bilingual_gallery.py) 重新生成。
 
 Optional `Config(svg_math_mode="path", math_fontset="stix")` enables math-only SVG outlines; legacy data defaults are retained.
+
+## Visio 防换行（按需启用）
+
+默认 `svg_visio_no_wrap=False`；仅在用户明确要求防换行时使用 `Config(svg_visio_no_wrap=True)`，普通 Office/Visio 兼容请求不触发。公共 `assets/python/svg_nowrap.py` 在 SVG 字体和裁剪后处理后，对安全单行普通文字插入 U+2060 Word Joiner（例如 `解析` → `解&#x2060;析`），保持可编辑的 text/tspan 及既有字体、图形坐标和路径。数学公式、显式多行、独立字符坐标、复杂文本和受保护对象保留；重复执行幂等。PDF/PNG 及源文字不变。不可见字符可能影响搜索、复制和文字测量，最终效果需在目标 Visio 中验证。
+
+已有 SVG：
+
+```bash
+python assets/python/svg_nowrap.py input.svg --output output_nowrap.svg
+```
+
+需要覆盖时显式使用 `--in-place`。工具返回修改、跳过、插入数及原因；未经明确要求不运行。

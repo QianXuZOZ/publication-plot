@@ -1,6 +1,6 @@
 # Python / matplotlib workflow
 
-The bundled Python helpers use matplotlib and NumPy, plus the standard library. Copy `assets/python/pubfig.py`, `figure_io.py`, `svg_fonts.py`, `svg_clips.py`, and `svg_math.py`, plus `assets/palette-catalog.json` and the `assets/palette-licenses/` notices into the project helper directory; preserve local customizations. Put the catalog alongside the helpers. Third-party palette packages are not needed at runtime. Use an existing project environment when possible. Python is the default backend; figures default to Chinese (`zh`) without a language question. Export SVG, PNG and PDF for each figure unless the user explicitly requests other formats.
+The bundled Python helpers use matplotlib and NumPy, plus the standard library. Copy `assets/python/pubfig.py`, `figure_io.py`, `svg_fonts.py`, `svg_clips.py`, `svg_math.py`, and `svg_nowrap.py`, plus `assets/palette-catalog.json` and the `assets/palette-licenses/` notices into the project helper directory; preserve local customizations. Put the catalog alongside the helpers. Third-party palette packages are not needed at runtime. Use an existing project environment when possible. Python is the default backend; figures default to Chinese (`zh`) without a language question. Export SVG, PNG and PDF for each figure unless the user explicitly requests other formats.
 
 ## Integration
 
@@ -68,3 +68,5 @@ Tick marks point inward. The rc context sets both X/Y tick directions to `in`; `
 English descriptive axis and colorbar labels use sentence case: capitalize the initial letter, preserve the remaining supplied spelling, acronym/symbol case, and unit case. For example, `Time (ms)`, `Current (kA)`, `RMS current (kA)`.
 
 Set `Config(svg_math_mode="path", math_fontset="stix")` for Office-portable formulas. The default data-plot appearance remains unchanged.
+
+For explicitly requested Visio no-wrap only, set `Config(svg_visio_no_wrap=True)`. The default is False. See [Office SVG reference](svg-office.md) for the Word Joiner implementation and limits.

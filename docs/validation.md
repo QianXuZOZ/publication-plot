@@ -70,3 +70,7 @@ does not claim MATLAB feature parity or reconstruct outlined text.
 ## Follow-up 1.2.0 scope
 
 The earlier results above apply to 1.1.0 only. New selective SVG formula export has dedicated regression tests. Office/Visio insertion/import remains a manual acceptance step and is not claimed by automated tests.
+
+## Word Joiner follow-up 1.2.1
+
+`tests/test_svg_nowrap.py` adds four standard-library regression tests for plain and mixed labels, existing Word Joiners, protected/positioned/multiline/marked math, unsafe CSS, geometry attributes, non-destructive output and idempotence. The data and diagram export tests also cover the explicit default and forwarding. Local focused tests of the shared normalizer passed; structural checks on the previously supplied DSOGI-PLL and IEEE118 SVGs preserved all element attributes and text after ignoring U+2060 and were idempotent. No private source drawings are added to this public repository. The full repository regression and Windows Visio/Office insertion tests were not run for this change.

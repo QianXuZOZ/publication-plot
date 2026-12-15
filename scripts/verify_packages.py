@@ -47,7 +47,7 @@ def verify(directory):
             helper = skill / "assets" / "python"
             module = "pubfig" if package["name"] == "publication-plot" else "diagram"
             code = ("import sys; from pathlib import Path; sys.path.insert(0, sys.argv[1]); "
-                    f"import {module},figure_io,svg_fonts,svg_clips,svg_math; "
+                    f"import {module},figure_io,svg_fonts,svg_clips,svg_math,svg_nowrap; "
                     f"assert Path({module}.__file__).resolve().is_relative_to(Path(sys.argv[1]).resolve()); "
                     "assert Path(figure_io.__file__).resolve().is_relative_to(Path(sys.argv[1]).resolve()); "
                     f"print({module}.__name__)")

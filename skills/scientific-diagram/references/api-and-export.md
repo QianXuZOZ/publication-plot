@@ -8,7 +8,7 @@ Copy files from the installed skill's `assets/python/` into the target project a
 
 - `diagram.py` for diagram components, routing, validation, and export.
 - `figure_io.py` for export and image provenance support.
-- `svg_fonts.py`, `svg_clips.py`, and `svg_math.py` for SVG normalization and math-only outlines used by export.
+- `svg_fonts.py`, `svg_clips.py`, `svg_math.py`, and `svg_nowrap.py` for SVG normalization and math-only outlines used by export.
 
 Keep these files together in the project helper directory; do not import from another installed skill or from the monorepo's `shared/` source tree. If using colors from the shared palette catalog, also copy the catalog and its license notices into the project. A palette is optional and not a prerequisite for drawing diagrams.
 
@@ -22,7 +22,7 @@ DiagramConfig(
     font_size=9, line_width=0.9, resolution=600,
     svg_office_compatible=True, svg_clip_mode="preserve",
     latin_font="Times New Roman", cjk_font="SimSun",
-    math_fontset="stix", svg_math_mode="path",
+    math_fontset="stix", svg_math_mode="path", svg_visio_no_wrap=False,
     power_color="black", signal_color="#1f77b4",
 )
 ```
@@ -86,3 +86,9 @@ Image generation requires a `README.md` beside the output images that maps the g
 ## Font defaults and equation portability
 
 Chinese flowcharts/schematics: SimSun plus Times New Roman. English ordinary labels: Times New Roman alone. STIX is the independent default math fontset; `math_fontset="custom"` restores the configured Latin math mapping. The SVG Chinese family is `宋体`. An optional STIXGeneral Latin font must be installed and recognized by Office. Math-only outlining is scoped to SVG, not PDF or PNG. Mixed prose/math in a single MathText artist is outlined as a whole; separate artists keep prose editable. Matplotlib's private SVG renderer interface is used and must be regression tested against its installed version.
+
+## Opt-in Visio no-wrap
+
+Set `DiagramConfig(svg_visio_no_wrap=True)` **only on an explicit request** to prevent automatic line breaks. The default is False, including when Office SVG compatibility is enabled. After font and clip handling, `svg_nowrap.py` inserts U+2060 Word Joiner between characters of safe single-line Latin/Han labels, including unpositioned inline tspan font-run boundaries. It preserves coordinates, paths, font attributes, marked equations, explicit multiline text, protected subtrees, and complex text it cannot prove safe; it reports skipped objects and is idempotent. The option does not change source artists, PDF, PNG, or other formats. All-path SVG does not need this pass. Invisible characters can affect copy, search, ligatures or text measurement; inspect the target application.
+
+Existing SVG: `python assets/python/svg_nowrap.py input.svg --output output_nowrap.svg`. Use `--in-place` only when explicitly replacing the input. The library API `normalize_svg_nowrap(svg_path, output_path=...)` returns inserted joiner and skipped-object counts. This is a compatibility workaround, not a guarantee for all Visio versions.

@@ -46,6 +46,23 @@ class ExportPassthroughChecks(unittest.TestCase):
             readme = (Path(folder)/"README.md").read_text(encoding="utf-8")
             self.assertTrue(all(readme.count(f"<!-- pubfig:{p.name} -->") == 1 for p in paths))
 
+    def test_visio_no_wrap_is_explicit_and_svg_only(self):
+        fig, ax = plt.subplots(figsize=(2, 2))
+        ax.set_axis_off()
+        label = ax.text(.1, .5, "PLL control", family="DejaVu Sans")
+        self.assertFalse(Config().svg_visio_no_wrap)
+        with self.assertRaises(ValueError):
+            Config(svg_visio_no_wrap="yes")
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            a = export_figure(fig, root/"ordinary", Config(resolution=72), formats=("svg", "png"), restyle=False)
+            b = export_figure(fig, root/"nowrap", Config(resolution=72, svg_visio_no_wrap=True),
+                              formats=("svg", "png"), restyle=False)
+            self.assertNotIn("\u2060", a[0].read_text(encoding="utf-8"))
+            self.assertIn("\u2060".join("PLL control"), b[0].read_text(encoding="utf-8"))
+            self.assertEqual(a[1].read_bytes(), b[1].read_bytes())
+            self.assertEqual(label.get_text(), "PLL control")
+
     def test_existing_calls_keep_default_data_style(self):
         fig, ax = plt.subplots(figsize=(2, 2))
         line, = ax.plot([0, 1], [0, 1], color="pink", linewidth=7, marker="x")

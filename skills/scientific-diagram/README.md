@@ -28,6 +28,18 @@
 - [控制接受流程示例](examples/control_acceptance_loop.py) · [输出预览](docs/examples/control-loop-zh.png)
 - [SVG 裁剪对照](examples/svg_clip_demo.py) · [验证说明](docs/svg-clips/README.md)
 
-项目集成时，从已安装技能目录的 `assets/python/` 一起复制 `diagram.py`、`figure_io.py`、`svg_fonts.py` 和 `svg_clips.py`。保持项目辅助代码自包含；只有确实采用调色板目录中的颜色时才复制调色板目录及其许可说明。图像生成后，应在输出图像所在目录的 `README.md` 中记录生成代码和图像文件的对应关系。
+项目集成时，从已安装技能目录的 `assets/python/` 一起复制 `diagram.py`、`figure_io.py`、`svg_fonts.py`、`svg_clips.py`、`svg_math.py` 和 `svg_nowrap.py`。保持项目辅助代码自包含；只有确实采用调色板目录中的颜色时才复制调色板目录及其许可说明。图像生成后，应在输出图像所在目录的 `README.md` 中记录生成代码和图像文件的对应关系。
 
 Chinese flowcharts and diagrams default to SimSun/宋体 plus Times New Roman; English ordinary labels use Times New Roman. STIX math fontset and math-only SVG outlining are independent defaults. Set `svg_math_mode="text"` to opt out or `math_fontset="custom"` for the legacy Latin math mapping.
+
+## Visio 防换行（按需启用）
+
+默认 `svg_visio_no_wrap=False`；仅在用户明确要求防换行时使用 `DiagramConfig(svg_visio_no_wrap=True)`，普通 Office/Visio 兼容请求不触发。公共 `assets/python/svg_nowrap.py` 在 SVG 字体和裁剪后处理后，对安全单行普通文字插入 U+2060 Word Joiner（例如 `解析` → `解&#x2060;析`），保持可编辑的 text/tspan 及既有字体、图形坐标和路径。数学公式、显式多行、独立字符坐标、复杂文本和受保护对象保留；重复执行幂等。PDF/PNG 及源文字不变。不可见字符可能影响搜索、复制和文字测量，最终效果需在目标 Visio 中验证。
+
+已有 SVG：
+
+```bash
+python assets/python/svg_nowrap.py input.svg --output output_nowrap.svg
+```
+
+需要覆盖时显式使用 `--in-place`。工具返回修改、跳过、插入数及原因；未经明确要求不运行。

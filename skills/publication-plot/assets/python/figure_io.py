@@ -33,11 +33,12 @@ def record_provenance(output, generator):
 def export_files(fig, base_path, formats=("svg", "png", "pdf"), *, resolution=600,
                  generator=None, facecolor=None, svg_office_compatible=True,
                  latin_font="Times New Roman", cjk_font="SimSun", svg_clip_mode="preserve",
-                 svg_math_mode="text"):
+                 svg_math_mode="text", svg_visio_no_wrap=False):
     """Save without changing artists, canvas, limits, layout, or typography.
 
     ``facecolor=None`` retains the current figure background. Font normalization
     and clip processing only touch SVG after the original export is registered.
+    Word Joiner insertion is independent and strictly opt-in for editable SVG.
     """
     base = Path(base_path)
     formats = (formats,) if isinstance(formats, str) else tuple(formats)
@@ -50,6 +51,8 @@ def export_files(fig, base_path, formats=("svg", "png", "pdf"), *, resolution=60
         raise ValueError("svg_clip_mode must be preserve, auto or remove")
     if not isinstance(svg_office_compatible, bool):
         raise ValueError("svg_office_compatible must be a bool")
+    if not isinstance(svg_visio_no_wrap, bool):
+        raise ValueError("svg_visio_no_wrap must be a bool")
     if resolution < 72:
         raise ValueError("resolution must be at least 72 dpi")
     base.parent.mkdir(parents=True, exist_ok=True)
@@ -67,5 +70,11 @@ def export_files(fig, base_path, formats=("svg", "png", "pdf"), *, resolution=60
                 normalize_svg_fonts(output, latin_font=latin_font, cjk_font=cjk_font)
             if svg_clip_mode != "preserve":
                 normalize_svg_clips(output, mode=svg_clip_mode)
+            if svg_visio_no_wrap and svg_math_mode != "all_path":
+                if __package__:
+                    from .svg_nowrap import normalize_svg_nowrap
+                else:
+                    from svg_nowrap import normalize_svg_nowrap
+                normalize_svg_nowrap(output)
         paths.append(output)
     return paths

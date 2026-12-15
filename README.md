@@ -56,7 +56,7 @@ python scripts/build_skills.py --check
 已有脚本调用方式保持不变。需要只导出已有排版时，可使用
 `export_figure(fig, path, cfg, restyle=False)`；默认仍重用原有数据图样式。
 复制 Python helper 时需要一起复制 `pubfig.py`、`figure_io.py`、
-`svg_fonts.py`、`svg_clips.py` 和配色目录及许可文件。
+`svg_fonts.py`、`svg_clips.py`、`svg_math.py`、`svg_nowrap.py` 和配色目录及许可文件。
 
 用于 IEEE、MDPI 等论文图表的 MATLAB 与 Python/matplotlib 绘图规范和工具。默认使用中文标签、Python/matplotlib、`ggsci-aaas` 分类色板、向内刻度，以及宋体（中文）和 Times New Roman（拉丁字符、数字和单位）；新图默认导出 SVG、PNG、PDF。MATLAB 工作流也受支持。
 
@@ -76,7 +76,7 @@ Python 用户也可调用 `recommend_palette(...)` 获取色板建议、原因�
 
 ## 用法示例
 
-Python 运行依赖为 matplotlib 和 NumPy。项目集成时，将 `assets/python/pubfig.py`、`figure_io.py`、`svg_fonts.py`、`svg_clips.py`、`assets/palette-catalog.json` 与 `assets/palette-licenses/` 复制到项目的绘图辅助目录；把辅助目录加入 `PYTHONPATH` 或 `sys.path`。运行时无需单独安装 ggsci、Colorcet、cmcrameri 或 SciencePlots。
+Python 运行依赖为 matplotlib 和 NumPy。项目集成时，将 `assets/python/pubfig.py`、`figure_io.py`、`svg_fonts.py`、`svg_clips.py`、`svg_math.py`、`svg_nowrap.py`、`assets/palette-catalog.json` 与 `assets/palette-licenses/` 复制到项目的绘图辅助目录；把辅助目录加入 `PYTHONPATH` 或 `sys.path`。运行时无需单独安装 ggsci、Colorcet、cmcrameri 或 SciencePlots。
 
 MATLAB 集成时，将 `assets/matlab/` 中的辅助函数、`assets/palette-catalog.json` 和 `assets/palette-licenses/` 复制到项目的绘图辅助目录，并将该目录加入 MATLAB 路径。保留随附的色板来源和许可说明。
 
@@ -191,3 +191,34 @@ Python 导出的 SVG 默认启用 Office 字体族兼容处理。此处理只改
 ### Math and bilingual diagram export
 
 Chinese diagrams and flowcharts default to SimSun/宋体 + Times New Roman; English ordinary text defaults to Times New Roman alone. The scientific-diagram helper uses an independent STIX math fontset and `svg_math_mode="path"` by default. Data figures keep their previous defaults but can opt in with `Config(svg_math_mode="path", math_fontset="stix")`. Only SVG uses the outline mode. Ordinary text remains editable when separate from MathText.
+
+## Visio 中文及混排标签防换行（显式启用）
+
+**默认关闭**：`svg_visio_no_wrap=False`。只有用户明确提出“防换行”“禁止自动换行”或等效要求，才启用此功能；仅要求 Word/Visio 兼容、SVG 可编辑或数学公式路径化时不自动启用。该功能不依赖 `svg_office_compatible` 的取值。
+
+实现位于公共模块 `shared/python/svg_nowrap.py`，两个独立 Skill 和旧版根目录入口同步包含 `assets/python/svg_nowrap.py`。在 SVG 字体及裁剪后处理完成后，将 U+2060（Word Joiner，禁止换行字符）插入安全的单行普通文字的相邻字符之间，包括安全的中英文字体 `tspan` 边界。例如：
+
+```xml
+<text font-family="宋体">解析</text>
+<text font-family="宋体">解&#x2060;析</text>
+```
+
+实际 XML 可使用等价的 U+2060 字符本身。仍保留 `text/tspan`、字体、几何坐标、路径和画布。识别出的数学公式、显式多行、独立定位的字符、复杂布局/CSS、不支持的字符及 `pubfig-preserve` 子树保守跳过并报告；重复执行不重复插入。PDF/PNG 等非 SVG 输出及原始 Matplotlib Text 不受影响；全部路径化的 SVG 无需此处理。不可见字符可能影响复制、搜索、文本测量或字体连字，因此只在需要时使用，并在目标 Visio 版本中检查显示结果。
+
+```python
+# 数据图：显式要求防换行时才设 True
+from pubfig import Config
+cfg = Config(svg_visio_no_wrap=True)
+
+# 流程图、控制框图、拓扑图：同样显式启用
+from diagram import DiagramConfig
+cfg = DiagramConfig(language="zh", svg_visio_no_wrap=True)
+```
+
+已有 SVG 不需重绘；默认保留原文件，使用 CLI 输出副本：
+
+```bash
+python assets/python/svg_nowrap.py input.svg --output output_nowrap.svg
+```
+
+也可调用 `normalize_svg_nowrap(input_path, output_path=output_path)`，返回处理对象数、插入字符数、跳过数及原因；显式指定 `--in-place` 才覆盖原始文件。该办法针对用户报告的 Visio 自动换行行为，结构验证不等于 Office 实际验收。
