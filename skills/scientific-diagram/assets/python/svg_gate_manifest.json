@@ -1,0 +1,11 @@
+{
+  "git_blobs": {
+    "figure_io.py": "7a10d2a160c3d8b8a73f5903920abfdc96b055bc",
+    "svg_clips.py": "a25bc165418c6bec4df714c127374d9f1efc3f2c",
+    "svg_fonts.py": "77aec6021a8ac0e48e28668d15e13bb2a419832b",
+    "svg_math.py": "f8dd7f01bbf268cc00af7594ef087cd161144424",
+    "svg_nowrap.py": "dc539d2e019eb760a9fa2f9b5d3d78f7cbde297b",
+    "validate_svg.py": "c30af57cb1e4105c126dc11a2f061c60e404603d"
+  },
+  "version": "1.3.0"
+}

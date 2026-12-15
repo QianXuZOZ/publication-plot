@@ -9,6 +9,7 @@ Copy files from the installed skill's `assets/python/` into the target project a
 - `diagram.py` for diagram components, routing, validation, and export.
 - `figure_io.py` for export and image provenance support.
 - `svg_fonts.py`, `svg_clips.py`, `svg_math.py`, and `svg_nowrap.py` for SVG normalization and math-only outlines used by export.
+- `validate_svg.py` and `svg_gate_manifest.json` for the mandatory delivery gate and version/hash preflight.
 
 Keep these files together in the project helper directory; do not import from another installed skill or from the monorepo's `shared/` source tree. If using colors from the shared palette catalog, also copy the catalog and its license notices into the project. A palette is optional and not a prerequisite for drawing diagrams.
 
@@ -92,3 +93,7 @@ Chinese flowcharts/schematics: SimSun plus Times New Roman. English ordinary lab
 Set `DiagramConfig(svg_visio_no_wrap=True)` **only on an explicit request** to prevent automatic line breaks. The default is False, including when Office SVG compatibility is enabled. After font and clip handling, `svg_nowrap.py` inserts U+2060 Word Joiner between characters of safe single-line Latin/Han labels, including unpositioned inline tspan font-run boundaries. It preserves coordinates, paths, font attributes, marked equations, explicit multiline text, protected subtrees, and complex text it cannot prove safe; it reports skipped objects and is idempotent. The option does not change source artists, PDF, PNG, or other formats. All-path SVG does not need this pass. Invisible characters can affect copy, search, ligatures or text measurement; inspect the target application.
 
 Existing SVG: `python assets/python/svg_nowrap.py input.svg --output output_nowrap.svg`. Use `--in-place` only when explicitly replacing the input. The library API `normalize_svg_nowrap(svg_path, output_path=...)` returns inserted joiner and skipped-object counts. This is a compatibility workaround, not a guarantee for all Visio versions.
+
+### SVG delivery gate
+
+For the SVG phase of a custom exporter, call `figure_io.export_validated_svg(fig, svg_path, generator=__file__, language=cfg.language, resolution=cfg.resolution, latin_font=cfg.latin_font, cjk_font=cfg.cjk_font, math_fontset=cfg.math_fontset, svg_math_mode=cfg.svg_math_mode, svg_office_compatible=cfg.svg_office_compatible, svg_clip_mode=cfg.svg_clip_mode, svg_visio_no_wrap=cfg.svg_visio_no_wrap, vector_only=True)` in the same rendering context. The normal diagram export does this automatically. Recheck `python assets/python/validate_svg.py figure.svg --profile diagram`. Use explicit nondefault CLI flags only for authorized overrides. Keep the matching JSON receipt, and do not claim PASS for a raw or legacy SVG or after a failed export. Visual, Office/Visio and scientific checks remain separate.

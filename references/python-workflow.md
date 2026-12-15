@@ -1,6 +1,6 @@
 # Python / matplotlib workflow
 
-The bundled Python helpers use matplotlib and NumPy, plus the standard library. Copy `assets/python/pubfig.py`, `figure_io.py`, `svg_fonts.py`, `svg_clips.py`, `svg_math.py`, and `svg_nowrap.py`, plus `assets/palette-catalog.json` and the `assets/palette-licenses/` notices into the project helper directory; preserve local customizations. Put the catalog alongside the helpers. Third-party palette packages are not needed at runtime. Use an existing project environment when possible. Python is the default backend; figures default to Chinese (`zh`) without a language question. Export SVG, PNG and PDF for each figure unless the user explicitly requests other formats.
+The bundled Python helpers use matplotlib and NumPy, plus the standard library. Copy `assets/python/pubfig.py`, `figure_io.py`, `svg_fonts.py`, `svg_clips.py`, `svg_math.py`, `svg_nowrap.py`, `validate_svg.py`, and `svg_gate_manifest.json`, plus `assets/palette-catalog.json` and the `assets/palette-licenses/` notices into the project helper directory; preserve local customizations. Put the catalog alongside the helpers. Third-party palette packages are not needed at runtime. Use an existing project environment when possible. Python is the default backend; figures default to Chinese (`zh`) without a language question. Export SVG, PNG and PDF for each figure unless the user explicitly requests other formats.
 
 ## Integration
 
@@ -70,3 +70,7 @@ English descriptive axis and colorbar labels use sentence case: capitalize the i
 Set `Config(svg_math_mode="path", math_fontset="stix")` for Office-portable formulas. The default data-plot appearance remains unchanged.
 
 For explicitly requested Visio no-wrap only, set `Config(svg_visio_no_wrap=True)`. The default is False. See [Office SVG reference](svg-office.md) for the Word Joiner implementation and limits.
+
+### SVG delivery gate
+
+Copy the complete helper bundle. `export_figure()` automatically requires a valid SVG receipt; a structural failure raises `SVGValidationError`. Recheck with `python assets/python/validate_svg.py figure.svg --profile data` and explicit policy flags for authorized overrides. Retain the receipt and the provenance README. For a custom exporter call `figure_io.export_validated_svg(fig, path, vector_only=False, svg_math_mode=cfg.svg_math_mode, math_fontset=cfg.math_fontset, svg_office_compatible=cfg.svg_office_compatible, latin_font=cfg.latin_font, cjk_font=cfg.cjk_font, svg_clip_mode=cfg.svg_clip_mode, svg_visio_no_wrap=cfg.svg_visio_no_wrap, resolution=cfg.resolution, language=cfg.language, generator=__file__)` inside the existing Matplotlib style context. Do not bypass with raw savefig. A gate pass is not an Office rendering test.

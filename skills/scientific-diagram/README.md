@@ -28,7 +28,7 @@
 - [控制接受流程示例](examples/control_acceptance_loop.py) · [输出预览](docs/examples/control-loop-zh.png)
 - [SVG 裁剪对照](examples/svg_clip_demo.py) · [验证说明](docs/svg-clips/README.md)
 
-项目集成时，从已安装技能目录的 `assets/python/` 一起复制 `diagram.py`、`figure_io.py`、`svg_fonts.py`、`svg_clips.py`、`svg_math.py` 和 `svg_nowrap.py`。保持项目辅助代码自包含；只有确实采用调色板目录中的颜色时才复制调色板目录及其许可说明。图像生成后，应在输出图像所在目录的 `README.md` 中记录生成代码和图像文件的对应关系。
+项目集成时，从已安装技能目录的 `assets/python/` 一起复制 `diagram.py`、`figure_io.py`、`svg_fonts.py`、`svg_clips.py`、`svg_math.py`、`svg_nowrap.py`、`validate_svg.py` 和 `svg_gate_manifest.json`。保持项目辅助代码自包含；只有确实采用调色板目录中的颜色时才复制调色板目录及其许可说明。图像生成后，应在输出图像所在目录的 `README.md` 中记录生成代码和图像文件的对应关系。
 
 Chinese flowcharts and diagrams default to SimSun/宋体 plus Times New Roman; English ordinary labels use Times New Roman. STIX math fontset and math-only SVG outlining are independent defaults. Set `svg_math_mode="text"` to opt out or `math_fontset="custom"` for the legacy Latin math mapping.
 
@@ -43,3 +43,17 @@ python assets/python/svg_nowrap.py input.svg --output output_nowrap.svg
 ```
 
 需要覆盖时显式使用 `--in-place`。工具返回修改、跳过、插入数及原因；未经明确要求不运行。
+
+## 1.3.0：SVG 强制验收与交付凭证
+
+两个 Python Skill 的共享导出器现在采用“先暂存、归一化、结构验收，后发布”流程。同步复制 `figure_io.py`、`svg_fonts.py`、`svg_clips.py`、`svg_math.py`、`svg_nowrap.py`、`validate_svg.py` 和 `svg_gate_manifest.json`，避免混用旧版 helper。预检检查共享版本和文件哈希。可保留项目原有导出函数、图注和 manifest，但 SVG 阶段须调用 `export_validated_svg()`，不能绕过实际渲染记录和验收。
+
+```bash
+python assets/python/validate_svg.py --preflight assets/python
+python assets/python/validate_svg.py figure.svg --profile diagram
+# 数据图使用 --profile data；显式非默认设置须传入匹配参数
+```
+
+示意图默认 STIX 数学公式路径化、普通文字可编辑、Office 字体声明、纯矢量、保留裁剪且不防换行；数据图保留原有默认数学文本策略。要求防换行时才启用 U+2060（校验时加 `--no-wrap`）。通过后生成 `figure.svg.validation.json`（含实际渲染事件、策略和 SHA-256）；失败会抛出异常并生成 `figure.svg.validation.failed.json`，结构验收失败不覆盖原已验收图。只有重新导出通过后才清除失败记录。修改最终 SVG、缺失凭证、使用错误版本或不匹配的策略均不能通过复核。
+
+Python 门禁不等同于 Office/Visio 实际显示、字体安装、几何及科学正确性检查；仍须查看预览并报告未验证项。MATLAB/其他后端和历史 SVG 缺少 Matplotlib 实际渲染证据时，只能作结构审计，不应声称通过此门禁。旧图库是参考样例，不是本版本门禁认证的交付文件。

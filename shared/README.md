@@ -18,3 +18,5 @@ Font processing remains SVG-only. Clip processing defaults to `preserve`.
 `svg_math.py` supplies the optional math-only SVG renderer adapter and conservative marked legacy formula repair. The diagram defaults to STIX equations and math-only outlines; data plotting keeps its original math defaults.
 
 `svg_nowrap.py` implements independent, opt-in SVG-only Word Joiner insertion for safe single-line editable labels. `svg_visio_no_wrap=False` is the default in both skills; apply it only on explicit request, after SVG fonts and clips. No source, PDF or PNG text is changed.
+
+Version 1.3.0 adds `validate_svg.py` and `svg_gate_manifest.json`. `figure_io.export_validated_svg()` stages, normalizes, validates and publishes the SVG with its receipt; use it for the SVG stage of project-specific exporters. A failed check raises `SVGValidationError` and leaves a failure marker. Run `scripts/build_skills.py` after editing a shared helper to regenerate the hash manifest and synchronize both independently installable skills. The Python gate does not certify Office rendering or scientific correctness.

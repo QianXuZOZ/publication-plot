@@ -41,7 +41,25 @@ def copy_or_check(source, target, check):
     shutil.copy2(source, target)
 
 
+def sync_gate_manifest(check=False):
+    directory = ROOT / "shared" / "python"
+    names = ("figure_io.py", "svg_clips.py", "svg_fonts.py", "svg_math.py",
+             "svg_nowrap.py", "validate_svg.py")
+    hashes = {}
+    for name in names:
+        data = (directory / name).read_bytes().replace(b"\r\n", b"\n")
+        hashes[name] = hashlib.sha1(b"blob " + str(len(data)).encode("ascii") + b"\0" + data).hexdigest()
+    manifest = {"git_blobs": hashes, "version": (ROOT / "shared" / "VERSION").read_text().strip()}
+    path = directory / "svg_gate_manifest.json"
+    if path.is_file() and json.loads(path.read_text(encoding="utf-8")) == manifest:
+        return
+    if check:
+        raise RuntimeError("SVG gate manifest is missing/stale; run scripts/build_skills.py")
+    path.write_text(json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+
+
 def synchronize(check=False):
+    sync_gate_manifest(check)
     for source, target in mappings():
         copy_or_check(source, target, check)
     # Compatibility snapshot: old repository-root installations and URLs remain

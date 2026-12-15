@@ -408,4 +408,5 @@ def export_figure(fig, base_path, cfg: Config, formats=("svg", "png", "pdf"), *,
                             svg_office_compatible=cfg.svg_office_compatible,
                             latin_font=cfg.latin_font, cjk_font=cfg.cjk_font,
                             svg_clip_mode=cfg.svg_clip_mode, svg_math_mode=cfg.svg_math_mode,
-                            svg_visio_no_wrap=cfg.svg_visio_no_wrap)
+                            svg_visio_no_wrap=cfg.svg_visio_no_wrap,
+                            math_fontset=cfg.math_fontset, vector_only=False, language=cfg.language)

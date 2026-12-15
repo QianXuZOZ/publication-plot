@@ -751,7 +751,8 @@ def export_diagram(fig, base, cfg: DiagramConfig | None = None, *,
                             svg_office_compatible=cfg.svg_office_compatible,
                             latin_font=cfg.latin_font, cjk_font=cfg.cjk_font,
                             svg_clip_mode=cfg.svg_clip_mode, svg_math_mode=cfg.svg_math_mode,
-                            svg_visio_no_wrap=cfg.svg_visio_no_wrap)
+                            svg_visio_no_wrap=cfg.svg_visio_no_wrap,
+                            math_fontset=cfg.math_fontset, vector_only=True, language=cfg.language)
 
 
 __all__ = ["DiagramConfig", "Diagram", "export_diagram"]
