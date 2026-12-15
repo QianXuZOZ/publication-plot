@@ -51,7 +51,7 @@ def verify(directory):
                     f"assert Path({module}.__file__).resolve().is_relative_to(Path(sys.argv[1]).resolve()); "
                     "assert Path(figure_io.__file__).resolve().is_relative_to(Path(sys.argv[1]).resolve()); "
                     "report=figure_io._check_imports(); assert report['status']=='pass', report; "
-                    f"assert report['version']=={manifest.version===undefined?"manifest['shared_version']!r":"manifest['shared_version']!r"}; "
+                    f"assert report['version']=={manifest['shared_version']!r}; "
                     f"print({module}.__name__)")
             run = subprocess.run([sys.executable, "-I", "-c", code, str(helper)], cwd=folder,
                                  capture_output=True, text=True, encoding="utf-8")
