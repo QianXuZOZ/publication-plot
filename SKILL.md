@@ -1,9 +1,14 @@
 ---
 name: publication-plot
-description: Create, polish, validate, and export MATLAB or Python matplotlib publication figures for IEEE and MDPI manuscripts. Use for scientific plotting code, publication styling, SimSun Chinese plus Times New Roman Latin typography, Chinese or English labels and units, figure sizing, and PDF/PNG/SVG/EPS/TIFF export. Modify plotting, styling, validation, and export only; preserve scientific data and computational logic.
+description: Create, polish, validate, and export MATLAB or Python matplotlib scientific data plots for IEEE and MDPI manuscripts, including waveforms, parameter scans, frequency responses, statistical charts and scalar maps. Use for data-axis labels and units, bilingual typography, sizing, palettes and PDF/PNG/SVG/EPS/TIFF export. Preserve scientific data and computation. For control diagrams, network topology and algorithm flowcharts, prefer scientific-diagram when available.
 ---
 
 # Publication Plot — MATLAB and Python
+
+This skill owns scientific **data plots**. The independent `scientific-diagram`
+skill owns topology, control blocks and algorithm diagrams. Both packages carry
+their own copies of the shared SVG/export tools; neither requires the other to
+be installed. Do not apply data-curve styling to semantic diagram connections.
 
 ## Defaults and explicit overrides
 
@@ -77,7 +82,13 @@ The helper keeps configured semantic text sizes in manual mode and preserves tag
 
 ## Python integration
 
-Copy `assets/python/pubfig.py` and `assets/python/svg_fonts.py`, `assets/palette-catalog.json`, and the `assets/palette-licenses/` notices into the project's plotting-helper directory as needed; preserve local customizations. Put the catalog alongside the copied helpers. Apply `publication_style(cfg)` before creating artists, then call `apply_style`, `validate`, and `export_figure` after setting labels. `format_label` applies the shared unit convention. Detailed runnable integration is in the Python reference.
+Copy `assets/python/pubfig.py`, `figure_io.py`, `svg_fonts.py`, and `svg_clips.py`, plus `assets/palette-catalog.json` and the `assets/palette-licenses/` notices into the project's plotting-helper directory as needed; preserve local customizations. Put the catalog alongside the copied helpers. Apply `publication_style(cfg)` before creating artists, then call `apply_style`, `validate`, and `export_figure` after setting labels. `format_label` applies the shared unit convention. Detailed runnable integration is in the Python reference.
+
+`export_figure(..., restyle=False)` only exports the already styled figure and
+applies configured SVG compatibility. It preserves canvas, background, fonts,
+coordinates and artist styling. Existing calls default to `restyle=True` and
+retain their data-plot behavior. `Config(svg_clip_mode="preserve")` is the default;
+clip removal is opt-in and limited to provably safe cases in `auto` mode.
 
 ## Office-compatible SVG
 

@@ -15,8 +15,10 @@ from matplotlib.colors import ListedColormap
 import numpy as np
 if __package__:
     from .svg_fonts import SVGFontWarning, normalize_svg_fonts
+    from .figure_io import export_files, record_provenance as _record_provenance
 else:
     from svg_fonts import SVGFontWarning, normalize_svg_fonts
+    from figure_io import export_files, record_provenance as _record_provenance
 
 
 WIDTHS = {"ieee-column": 3.5, "ieee-wide": 7.16,
@@ -197,11 +199,14 @@ class Config:
     resolution: int = 600
     grid: bool = False
     svg_office_compatible: bool = True
+    svg_clip_mode: str = "preserve"
 
     def __post_init__(self):
         _language(self.language)
         if not isinstance(self.svg_office_compatible, bool):
             raise ValueError("svg_office_compatible must be a bool")
+        if self.svg_clip_mode not in {"preserve", "auto", "remove"}:
+            raise ValueError("svg_clip_mode must be preserve, auto or remove")
         if self.profile not in WIDTHS:
             raise ValueError("unknown publication profile")
         get_palette(self.palette)
@@ -374,38 +379,23 @@ def validate(fig, cfg: Config):
     return {"profile": cfg.profile, "language": cfg.language, "warnings": messages}
 
 
-def _record_provenance(output: Path, generator):
-    readme = output.parent / "README.md"
-    key = f"<!-- pubfig:{output.name} -->"
-    entry = f"{key} `{output.name}` — generating code: `{Path(generator).resolve().as_posix()}`"
-    content = readme.read_text(encoding="utf-8") if readme.exists() else "# Figure provenance\n"
-    lines = content.splitlines()
-    indices = [i for i, line in enumerate(lines) if line.startswith(key)]
-    if indices:
-        lines[indices[0]] = entry
-        lines = [line for i, line in enumerate(lines) if i not in indices[1:]]
-    else:
-        lines.extend(["", entry])
-    readme.write_text("\n".join(lines) + "\n", encoding="utf-8")
+def export_figure(fig, base_path, cfg: Config, formats=("svg", "png", "pdf"), *, generator=None, restyle=True):
+    """Export with legacy data styling, or preserve an existing figure entirely.
 
-
-def export_figure(fig, base_path, cfg: Config, formats=("svg", "png", "pdf"), *, generator=None):
-    """Export fixed-size figures and immediately maintain image provenance."""
-    base = Path(base_path)
-    formats = (formats,) if isinstance(formats, str) else tuple(formats)
-    formats = tuple(str(fmt).lower().lstrip(".") for fmt in formats)
-    if not formats or any(fmt not in ("pdf", "png", "svg", "eps", "tif", "tiff") for fmt in formats):
-        raise ValueError("formats must be PDF, PNG, SVG, EPS, TIF or TIFF")
-    base.parent.mkdir(parents=True, exist_ok=True)
-    apply_style(fig, cfg)
-    paths = []
-    with publication_style(cfg):
-        for fmt in formats:
-            output = base.parent / f"{base.name}.{fmt}"
-            fig.savefig(output, format=fmt, dpi=cfg.resolution,
-                        facecolor="white", bbox_inches=None)
-            _record_provenance(output, generator or __file__)
-            if fmt == "svg" and cfg.svg_office_compatible:
-                normalize_svg_fonts(output, latin_font=cfg.latin_font, cjk_font=cfg.cjk_font)
-            paths.append(output)
-    return paths
+    ``restyle=False`` skips style application, canvas resizing, font changes and
+    background replacement. Only renderer options and SVG compatibility apply.
+    """
+    if not isinstance(restyle, bool):
+        raise ValueError("restyle must be a bool")
+    if restyle:
+        apply_style(fig, cfg)
+    context = publication_style(cfg) if restyle else mpl.rc_context({
+        "svg.fonttype": "none", "pdf.fonttype": 42, "ps.fonttype": 42,
+        "savefig.bbox": None,
+    })
+    with context:
+        return export_files(fig, base_path, formats, resolution=cfg.resolution,
+                            generator=generator or __file__, facecolor="white" if restyle else None,
+                            svg_office_compatible=cfg.svg_office_compatible,
+                            latin_font=cfg.latin_font, cjk_font=cfg.cjk_font,
+                            svg_clip_mode=cfg.svg_clip_mode)

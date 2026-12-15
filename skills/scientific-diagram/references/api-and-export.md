@@ -1,0 +1,84 @@
+# Python API and export
+
+The diagram helper is Python-first and uses Matplotlib for editable vector primitives. It is independent of the publication-plot skill. Another explicitly requested vector backend may be used if available, but do not claim it has the same API or feature coverage.
+
+## Helper files
+
+Copy files from the installed skill's `assets/python/` into the target project as needed:
+
+- `diagram.py` for diagram components, routing, validation, and export.
+- `figure_io.py` for export and image provenance support.
+- `svg_fonts.py` and `svg_clips.py` for SVG normalization used by export.
+
+Keep these files together in the project helper directory; do not import from another installed skill or from the monorepo's `shared/` source tree. If using colors from the shared palette catalog, also copy the catalog and its license notices into the project. A palette is optional and not a prerequisite for drawing diagrams.
+
+## Config and methods
+
+`DiagramConfig` defaults are:
+
+```python
+DiagramConfig(
+    kind="diagram", language="zh", width=3.5, height=2.5,  # inches
+    font_size=9, line_width=0.9, resolution=600,
+    svg_office_compatible=True, svg_clip_mode="preserve",
+    latin_font="Times New Roman", cjk_font="SimSun",
+    power_color="black", signal_color="#1f77b4",
+)
+```
+
+Set `kind="topology"` for a topology diagram. `Diagram(cfg=None, ax=None)` creates axis-off, equal-aspect axes when none are supplied; with a supplied axis, it leaves that axis's limits alone. The API includes:
+
+- `block(id, xy, size, label, **styles)` and `node(id, xy, label, kind="bus", **styles)`; node kinds are `bus`, `generator`, `renewable`, `load`, or `transformer`
+- `connect(source, target, via=None, label=None, **styles)`, where endpoints may be component IDs or `(id, port)` pairs; ports are `east`, `west`, `north`, `south`, or `center`
+- `junction(xy, id=None, **styles)`, `region(id, xy, size, label=None, **styles)`, and `text(xy, value, **styles)`
+- `validate()`, which returns `{ok, warnings, checked}` with counts for components, connections, and texts. Its checks are best-effort geometry checks only.
+- `export(base, formats=("svg", "png", "pdf"), generator=None)`, which returns output paths.
+
+`export_diagram(fig, base, cfg=None, formats=("svg", "png", "pdf"), generator=None)` exports an existing figure without applying diagram style. Use it when a figure has already been drawn and should be preserved.
+
+```python
+from diagram import Diagram, DiagramConfig
+
+diagram = Diagram(cfg=DiagramConfig(kind="topology", language="zh"))
+diagram.node("bus", (0.3, 0.5), "母线", kind="bus")
+diagram.node("load", (0.8, 0.5), "负荷", kind="load")
+diagram.connect(("bus", "east"), ("load", "west"), label="支路")
+report = diagram.validate()
+paths = diagram.export("figures/network")
+```
+
+Figure `width` and `height` are in inches. All `xy` values are centers in data coordinates. `block` and `region` sizes use data units; node positions are centers, and an optional node `size` scales its symbol geometry. `via` is a sequence of `(x, y)` waypoints in the same coordinates. A bare endpoint ID attaches to the visible boundary toward the other endpoint; an explicit port selects that side or center. Component styles accept Matplotlib patch or line properties such as `facecolor`, `edgecolor`, `color`, `linewidth`, `linestyle`, `alpha`, and `zorder`; explicit values win. Labels are drawn exactly as supplied; the helper does not translate or infer their meaning.
+
+Follow the source model and keep an explicit layout; do not rearrange an existing graph unless asked. Use supplied labels and connections rather than deriving unprovided topology from the helper's geometry.
+
+## SVG clipping and fonts
+
+- `svg_clip_mode="preserve"` is the default and leaves clip paths unchanged.
+- `"auto"` is opt-in. It removes only a clip reference proven redundant for supported primitive geometry and simple user-space rectangle clips. Curves, text, images, groups, transforms, complex definitions, external stylesheets, unsupported CSS, and uncertain stroke bounds are left unchanged with a reason or warning.
+- `"remove"` force-removes parseable clip-path URL references in element attributes and inline CSS. It warns that appearance may change. Use it only when explicitly requested and inspect the affected figure.
+- Office-compatible SVG font normalization changes safe font-family declarations for Office-oriented use. It does not embed fonts or convert text to paths. The target computer still needs the chosen fonts.
+
+No general Office or Visio compatibility claim follows from exporting a valid SVG. Check the actual SVG in the target application when interoperability matters.
+
+Keep Chinese prose and MathText formulas in separate `Text` artists when they
+would otherwise share a line. Matplotlib's math parser can bypass the ordinary
+CJK font fallback for a string containing `$...$`; this is a rendering issue
+before SVG normalization, so changing SVG family names cannot recover a missing
+glyph. The helper warns about this input. The control example composes prose
+and formulas as separate artists without converting text to paths.
+
+For clip behavior and the same-renderer positive/negative control, run
+`python examples/svg_clip_demo.py` from the skill directory and inspect
+`docs/svg-clips/`. Optional Chrome/Chromium produces the comparison previews;
+the normalizer itself has no browser dependency. Auto mode deliberately keeps
+stylesheet-bearing SVGs, including ordinary Matplotlib exports, when the CSS
+cascade makes bounds uncertain. Use selective source-level `clip_on=False`
+only for objects whose full geometry is known to belong in the figure.
+
+The supported new-drawing path is Python. If MATLAB is explicitly requested, work only from the user's existing MATLAB artifact and data; do not fabricate data or claim feature parity with the Python diagram API.
+
+## Output checks
+
+Export requested formats from the same source figure. Inspect the SVG text and vector structure as well as a PNG preview at final size; check endpoints, crossings, junction dots, labels, line visibility, and clipping. Compare PDF and PNG appearance when both are requested. Keep existing fonts, sizes, and styles unless the task specifies a change.
+
+Image generation requires a `README.md` beside the output images that maps the generating code path to each output filename. The bundled export helper maintains this provenance entry; check that it names the actual generator and does not duplicate existing entries. An SVG and a raster preview cannot prove that the diagram matches a physical or algorithmic model: compare with the user-supplied source and report any remaining ambiguity.

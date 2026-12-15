@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific Diagram"
+  short_description: "Create and review scientific diagrams with clear connections"
+  default_prompt: "Use $scientific-diagram to create or review this scientific diagram."

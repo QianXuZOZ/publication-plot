@@ -1,6 +1,6 @@
 # Python / matplotlib workflow
 
-The bundled `assets/python/pubfig.py` uses matplotlib and NumPy, plus the standard library. Copy `assets/python/pubfig.py` and `assets/python/svg_fonts.py`, `assets/palette-catalog.json`, and the `assets/palette-licenses/` notices into the project helper directory; preserve local customizations. Put the catalog alongside the helpers. Third-party palette packages are not needed at runtime. Use an existing project environment when possible. Python is the default backend; figures default to Chinese (`zh`) without a language question. Export SVG, PNG and PDF for each figure unless the user explicitly requests other formats.
+The bundled Python helpers use matplotlib and NumPy, plus the standard library. Copy `assets/python/pubfig.py`, `figure_io.py`, `svg_fonts.py`, and `svg_clips.py`, plus `assets/palette-catalog.json` and the `assets/palette-licenses/` notices into the project helper directory; preserve local customizations. Put the catalog alongside the helpers. Third-party palette packages are not needed at runtime. Use an existing project environment when possible. Python is the default backend; figures default to Chinese (`zh`) without a language question. Export SVG, PNG and PDF for each figure unless the user explicitly requests other formats.
 
 ## Integration
 
@@ -43,6 +43,19 @@ The family stack is `["Times New Roman", "SimSun"]`: matplotlib uses the Latin f
 `validate` reports missing configured fonts and basic bounding-box clipping. Do not suppress missing-glyph warnings. After drawing, visually inspect PDF/PNG for unsupported symbols and mixed-script layout; a configured family name alone does not establish which font was rendered. `Config()` and `format_label` default to `zh`; an explicit language must be `zh` or `en`. Do not ask for language when the default is sufficient.
 
 ## Styling and export boundaries
+
+For an existing figure whose geometry and styling must remain intact, use
+`export_figure(fig, base_path, cfg, restyle=False)`. This skips artist styling,
+canvas resizing, background replacement and typography resets; it only applies
+export renderer settings and explicitly configured SVG compatibility. Ordinary
+calls retain `restyle=True` and their established data-plot behavior. Use the
+separate `scientific-diagram` package to construct topology or control diagrams.
+
+`Config(svg_clip_mode="preserve")` keeps clipping by default. `auto` and `remove`
+are explicit options; unknown geometry stays unchanged in `auto`, and `remove`
+warns about possible overflow. The standalone `svg_clips.py` CLI is also copied
+with the helpers and supports existing SVGs. Never remove data-plot clips merely
+to make an Office import look different.
 
 `publication_style` uses a temporary rc context, setting the profile, typography, and color cycle before artists are created. `apply_style` adjusts existing axes/text and ordinary Line2D curves; it leaves data arrays, limits, scales, positions, images, collections, bar colors, scalar colormaps, and statistical quantities untouched. Style complex chart series explicitly at creation using `cfg.colors` where scientifically appropriate. Mark semantic text/artists/axes with `gid="pubfig-preserve"` to retain their local style. Legend handles inherit source curve styles.
 

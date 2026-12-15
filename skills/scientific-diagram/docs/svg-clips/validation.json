@@ -1,0 +1,26 @@
+{
+  "auto": {
+    "path": "clip-auto.svg",
+    "mode": "auto",
+    "changed": true,
+    "removed_references": 1,
+    "skipped_elements": 1,
+    "warnings": [
+      "crossing: painted bounds are not wholly inside the clip rectangle"
+    ]
+  },
+  "remove": {
+    "path": "clip-remove.svg",
+    "mode": "remove",
+    "changed": true,
+    "removed_references": 2,
+    "skipped_elements": 0,
+    "warnings": [
+      "remove mode stripped clip references; rendered appearance may change"
+    ]
+  },
+  "visio_tested": false,
+  "same_renderer": "Chrome/Chromium headless, 1.5 device scale (144 dpi)",
+  "auto_pixels_identical": true,
+  "force_pixels_differ": true
+}

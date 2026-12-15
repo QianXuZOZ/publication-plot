@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg  PUBLIC '-//W3C//DTD SVG 1.1//EN'  'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'><svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="515.52pt" height="319.6224pt" viewBox="0 0 515.52 319.6224" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-15T11:04:19.232341</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 319.6224  L 515.52 319.6224  L 515.52 0  L 0 0  z " style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="text_1">
+    <text style="font-weight: 700; font-size: 9px; text-anchor: start" x="6.31703" y="18.188571" transform="rotate(-0 6.31703 18.188571)" font-family="Times New Roman">CJK + Latin units</text>
+   </g>
+   <g id="text_2">
+    <text style="font-size: 9px; text-anchor: start" x="9.633821" y="78.002528" transform="rotate(-0 9.633821 78.002528)" font-family="宋体"><tspan font-family="宋体">时间</tspan><tspan font-family="Times New Roman">/ms · Current (kA) · </tspan><tspan font-family="宋体">电压</tspan><tspan font-family="Times New Roman">/kV</tspan></text>
+   </g>
+  </g>
+  <g id="axes_2">
+   <g id="text_3">
+    <text style="font-weight: 700; font-size: 9px; text-anchor: start" x="178.15703" y="18.188571" transform="rotate(-0 178.15703 18.188571)" font-family="Times New Roman">Greek, Unicode minus, counts</text>
+   </g>
+   <g id="text_4">
+    <text style="font-size: 8px" transform="translate(181.473821 73.024528)" font-family="Times New Roman">α  β  Ω · −2.35 × 10⁻⁶</text>
+    <text style="font-size: 8px" transform="translate(181.473821 81.401778)" font-family="Times New Roman">1.2e−3 A</text>
+   </g>
+  </g>
+  <g id="axes_3">
+   <g id="text_5">
+    <text style="font-weight: 700; font-size: 9px; text-anchor: start" x="349.99703" y="18.188571" transform="rotate(-0 349.99703 18.188571)" font-family="Times New Roman">Bold + italic</text>
+   </g>
+   <g id="text_6">
+    <text style="font-style: italic; font-weight: 700; font-size: 9px; text-anchor: start" x="353.313821" y="77.367607" transform="rotate(-0 353.313821 77.367607)" font-family="Times New Roman">Bold italic: Voltage (kV)</text>
+   </g>
+  </g>
+  <g id="axes_4">
+   <g id="text_7">
+    <text style="font-weight: 700; font-size: 9px; text-anchor: start" x="6.31703" y="177.999771" transform="rotate(-0 6.31703 177.999771)" font-family="Times New Roman">Rotated text</text>
+   </g>
+   <g id="text_8">
+    <text style="font-size: 9px; text-anchor: start" x="10.919219" y="237.519961" transform="rotate(-28 10.919219 237.519961)" font-family="宋体"><tspan font-family="宋体">旋转文字</tspan><tspan font-family="Times New Roman"> · Voltage (kV)</tspan></text>
+   </g>
+  </g>
+  <g id="axes_5">
+   <g id="text_9">
+    <text style="font-weight: 700; font-size: 9px; text-anchor: start" x="178.15703" y="178.140396" transform="rotate(-0 178.15703 178.140396)" font-family="Times New Roman">Math scripts</text>
+   </g>
+   <g id="text_10">
+    <!-- $I_{\mathrm{rms}}=2.4\,\mathrm{kA},\quad e^{-t/\tau},\quad x^2$ -->
+    <g transform="translate(181.473821 238.747478)">
+     <text font-family="Times New Roman">
+      <tspan x="0" y="-0.421594" style="font-style: italic; font-size: 9px" font-family="Times New Roman">I</tspan>
+      <tspan x="53.87643" y="-0.421594" style="font-style: italic; font-size: 9px" font-family="Times New Roman">e</tspan>
+      <tspan x="77.724836" y="-0.421594" style="font-style: italic; font-size: 9px" font-family="Times New Roman">x</tspan>
+      <tspan x="2.99707" y="1.808438" style="font-size: 6.3px" font-family="Times New Roman">r</tspan>
+      <tspan x="5.09502" y="1.808438" style="font-size: 6.3px" font-family="Times New Roman">m</tspan>
+      <tspan x="9.995361" y="1.808438" style="font-size: 6.3px" font-family="Times New Roman">s</tspan>
+      <tspan x="57.995254" y="-5.625" style="font-size: 6.3px" font-family="Times New Roman">−</tspan>
+      <tspan x="63.298574" y="-5.625" style="font-size: 6.3px" font-family="Times New Roman">/</tspan>
+      <tspan x="81.84366" y="-5.625" style="font-size: 6.3px" font-family="Times New Roman">2</tspan>
+      <tspan x="14.118645" y="-0.421594" style="font-size: 9px" font-family="Times New Roman">=</tspan>
+      <tspan x="20.49423" y="-0.421594" style="font-size: 9px" font-family="Times New Roman">2</tspan>
+      <tspan x="24.99423" y="-0.421594" style="font-size: 9px" font-family="Times New Roman">.</tspan>
+      <tspan x="27.24423" y="-0.421594" style="font-size: 9px" font-family="Times New Roman">4</tspan>
+      <tspan x="32.827504" y="-0.421594" style="font-size: 9px" font-family="Times New Roman">k</tspan>
+      <tspan x="37.327504" y="-0.421594" style="font-size: 9px" font-family="Times New Roman">A</tspan>
+      <tspan x="43.827016" y="-0.421594" style="font-size: 9px" font-family="Times New Roman">,</tspan>
+      <tspan x="67.675422" y="-0.421594" style="font-size: 9px" font-family="Times New Roman">,</tspan>
+      <tspan x="61.548233" y="-5.625" style="font-style: italic; font-size: 6.3px" font-family="Times New Roman">t</tspan>
+      <tspan x="65.048916" y="-5.625" style="font-style: italic; font-size: 6.3px" font-family="Times New Roman">τ</tspan>
+     </text>
+    </g>
+   </g>
+  </g>
+  <g id="axes_6">
+   <g id="text_11">
+    <text style="font-weight: 700; font-size: 9px; text-anchor: start" x="349.99703" y="178.134771" transform="rotate(-0 349.99703 178.134771)" font-family="Times New Roman">Custom font + preserve ID</text>
+   </g>
+   <g id="pubfig-preserve">
+    <text style="font-size: 9px; font-family: 'Arial'; text-anchor: start" x="353.313821" y="235.904371" transform="rotate(-0 353.313821 235.904371)">Arial sample 0123</text>
+   </g>
+  </g>
+ </g>
+</svg>

@@ -1,0 +1,5 @@
+# Palette data attribution
+
+Frozen numeric palette data are sourced from Paul Tol via SciencePlots, Nan Xiao's ggsci, ColorBrewer (Cynthia Brewer, Mark Harrower and Pennsylvania State University), Fabio Crameri's Scientific colour maps via Callum Rollo's cmcrameri, and HoloViz Colorcet (Peter Kovesi continuous maps and Glasbey categorical maps).
+
+See each JSON entry's source URL and the accompanying upstream notices. ggsci DESCRIPTION declares GPL (>= 3); GPLv3 text is retained from GNU GCC's mirror. ggsci palettes are journal-inspired, not official journal requirements. Colorcet Glasbey uses the white-background variant glasbey_bw_minc_20_maxl_70. ColorBrewer continuous maps are interpolated to 256 RGB samples; Crameri/Colorcet tables are sampled at 256 positions and rounded to nine decimal places. Original four palettes are unchanged. Custom palettes retain user-provided anchors and select extensions from the frozen Colorcet pool; see custom-palettes.json for exact selection provenance.

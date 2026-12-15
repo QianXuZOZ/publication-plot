@@ -1,4 +1,62 @@
-# Publication Plot
+# Publication Plot & Scientific Diagram
+
+同一仓库维护两个可独立安装、独立调用的科研制图 Skill。
+
+| Skill | 用途 | 安装目录 |
+| --- | --- | --- |
+| [publication-plot](skills/publication-plot/README.md) | 波形、参数扫描、统计图及标量图；Python 与 MATLAB | `skills/publication-plot` |
+| [scientific-diagram](skills/scientific-diagram/README.md) | 网络拓扑、控制框图、算法流程及技术示意图；Python helper | `skills/scientific-diagram` |
+
+默认中文，保留用户明确指定的语言、尺寸和科学内容。数据图默认 AAAS 配色与向内刻度；示意图保留连线、箭头、节点和语义颜色。两者共享宋体／Times New Roman 字体处理、配色目录、SVG 兼容、导出与来源登记工具。
+
+## 安装与打包
+
+将需要的 Skill 子目录复制到 `~/.codex/skills/<名称>`，或解压各自独立的安装包。每个包包含所需 helper，运行时无需另一个 Skill。两个独立安装包为 `publication-plot.zip` 和 `scientific-diagram.zip`。
+
+```shell
+python scripts/build_skills.py
+python scripts/verify_packages.py dist
+```
+
+安装包输出到 `dist/`。下载入口见仓库 [Releases](https://github.com/QianXuZOZ/publication-plot/releases)。
+
+## 使用
+
+- 数据图：调用 `$publication-plot`。
+- 示意图：调用 `$scientific-diagram`。
+- 已有精细排版的图：数据 helper 使用 `export_figure(..., restyle=False)`，示意图使用 `export_diagram(...)`，导出时保留当前画布和样式。
+
+[拓扑示例](skills/scientific-diagram/examples/topology_network.py) · [中文预览](skills/scientific-diagram/docs/examples/topology-zh.png) · [控制／流程示例](skills/scientific-diagram/examples/control_acceptance_loop.py) · [中文预览](skills/scientific-diagram/docs/examples/control-loop-zh.png)
+
+拓扑及控制示例使用明确标注的合成内容，不代表实际 IEEE118 拓扑或完整控制系统模型。字体兼容保留 SVG 文字；裁剪默认 `preserve`，`auto` 只处理能够证明安全的简单几何。自动检查不证明电气或算法正确性，也不代替 Word／Visio 实测。
+
+## 维护与验证
+
+共享代码只在 `shared/` 维护，通过构建脚本同步至两个 Skill。根目录保留旧版数据 Skill 兼容入口，正式维护路径为 `skills/`。新安装优先选择上述子目录，避免重复安装同名数据 Skill。
+
+```shell
+python scripts/build_skills.py --no-zip
+python scripts/run_tests.py
+python scripts/build_skills.py --check
+```
+
+详细说明见 [Skill 分工与维护](docs/skill-routing.md)。原有数据绘图 API、配色目录和示例保留；MATLAB 目前提供数据图能力，示意图 helper 为 Python 实现。
+
+验证结果和当前限制见 [验证记录](docs/validation.md)。支持用
+`python scripts/install_local.py dist` 安装已校验的包；变更文件会备份，其他本地文件保留。
+
+---
+
+## 数据图规范与配色图库
+
+
+本 Skill 专注科研数据图；拓扑、控制框图和算法流程图由同仓库中的
+`scientific-diagram` 独立 Skill 负责。两者独立安装，运行时互不依赖。
+
+已有脚本调用方式保持不变。需要只导出已有排版时，可使用
+`export_figure(fig, path, cfg, restyle=False)`；默认仍重用原有数据图样式。
+复制 Python helper 时需要一起复制 `pubfig.py`、`figure_io.py`、
+`svg_fonts.py`、`svg_clips.py` 和配色目录及许可文件。
 
 用于 IEEE、MDPI 等论文图表的 MATLAB 与 Python/matplotlib 绘图规范和工具。默认使用中文标签、Python/matplotlib、`ggsci-aaas` 分类色板、向内刻度，以及宋体（中文）和 Times New Roman（拉丁字符、数字和单位）；新图默认导出 SVG、PNG、PDF。MATLAB 工作流也受支持。
 
@@ -18,7 +76,7 @@ Python 用户也可调用 `recommend_palette(...)` 获取色板建议、原因�
 
 ## 用法示例
 
-Python 运行依赖为 matplotlib 和 NumPy。项目集成时，将 `assets/python/pubfig.py`、`assets/python/svg_fonts.py`、`assets/palette-catalog.json` 与 `assets/palette-licenses/` 复制到项目的绘图辅助目录；把辅助目录加入 `PYTHONPATH` 或 `sys.path`。运行时无需单独安装 ggsci、Colorcet、cmcrameri 或 SciencePlots。
+Python 运行依赖为 matplotlib 和 NumPy。项目集成时，将 `assets/python/pubfig.py`、`figure_io.py`、`svg_fonts.py`、`svg_clips.py`、`assets/palette-catalog.json` 与 `assets/palette-licenses/` 复制到项目的绘图辅助目录；把辅助目录加入 `PYTHONPATH` 或 `sys.path`。运行时无需单独安装 ggsci、Colorcet、cmcrameri 或 SciencePlots。
 
 MATLAB 集成时，将 `assets/matlab/` 中的辅助函数、`assets/palette-catalog.json` 和 `assets/palette-licenses/` 复制到项目的绘图辅助目录，并将该目录加入 MATLAB 路径。保留随附的色板来源和许可说明。
 

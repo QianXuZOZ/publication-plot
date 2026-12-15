@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8"?><!DOCTYPE svg  PUBLIC '-//W3C//DTD SVG 1.1//EN'  'http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd'><svg xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" width="604.8pt" height="295.2pt" viewBox="0 0 604.8 295.2" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-15T14:58:24.252983</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.10.9, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 295.2  L 604.8 295.2  L 604.8 0  L 0 0  z " style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="patch_2">
+    <path d="M 141.577647 129.94255  L 422.012064 129.94255  L 422.012064 100.496936  L 141.577647 100.496936  L 141.577647 129.94255  z " clip-path="url(#pd6476613a8)" style="fill: none; opacity: 0.75; stroke-dasharray: 1.05,1.7325; stroke-dashoffset: 0; stroke: #1f77b4; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_1">
+    <g clip-path="url(#pd6476613a8)">
+     <text style="font-size: 8px; text-anchor: middle; fill: #1f77b4" x="281.794856" y="108.295411" transform="rotate(-0 281.794856 108.295411)" font-family="Times New Roman">Event semantics</text>
+    </g>
+   </g>
+   <g id="patch_3">
+    <path d="M 161.208056 168.502282  Q 169.971632 168.502282 177.617174 168.502282  " clip-path="url(#pd6476613a8)" style="fill: none; stroke: #1f77b4; stroke-linecap: round"/>
+    <path d="M 174.337174 166.862282  L 177.617174 168.502282  L 174.337174 170.142282  z " clip-path="url(#pd6476613a8)" style="fill: #1f77b4; stroke: #1f77b4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_4">
+    <path d="M 236.224263 168.502282  Q 244.637296 168.502282 251.932294 168.502282  " clip-path="url(#pd6476613a8)" style="fill: none; stroke: #1f77b4; stroke-linecap: round"/>
+    <path d="M 248.652294 166.862282  L 251.932294 168.502282  L 248.652294 170.142282  z " clip-path="url(#pd6476613a8)" style="fill: #1f77b4; stroke: #1f77b4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_5">
+    <path d="M 310.539384 168.502282  Q 325.513084 168.502282 339.368751 168.502282  " clip-path="url(#pd6476613a8)" style="fill: none; stroke: #1f77b4; stroke-linecap: round"/>
+    <path d="M 336.088751 166.862282  L 339.368751 168.502282  L 336.088751 170.142282  z " clip-path="url(#pd6476613a8)" style="fill: #1f77b4; stroke: #1f77b4; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_1">
+    <path d="M 380.1462 168.502282  L 391.164279 168.502282  " clip-path="url(#pd6476613a8)" style="fill: none; stroke: #1f77b4; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_2">
+    <path d="M 391.164279 168.502282  L 391.164279 146.067529  " clip-path="url(#pd6476613a8)" style="fill: none; stroke: #1f77b4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_6">
+    <path d="M 391.164279 146.067529  Q 396.422424 146.067529 400.562535 146.067529  " clip-path="url(#pd6476613a8)" style="fill: none; stroke: #1f77b4; stroke-linecap: round"/>
+    <path d="M 397.282535 144.427529  L 400.562535 146.067529  L 397.282535 147.707529  z " clip-path="url(#pd6476613a8)" style="fill: #1f77b4; stroke: #1f77b4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_7">
+    <path d="M 360.316493 188.33199  Q 360.316493 199.589935 360.316493 209.729845  " clip-path="url(#pd6476613a8)" style="fill: none; stroke: #1f77b4; stroke-linecap: round"/>
+    <path d="M 361.956493 206.449845  L 360.316493 209.729845  L 358.676493 206.449845  z " clip-path="url(#pd6476613a8)" style="fill: #1f77b4; stroke: #1f77b4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_8">
+    <path d="M 325.963277 224.589166  Q 298.620921 224.589166 272.396599 224.589166  " clip-path="url(#pd6476613a8)" style="fill: none; stroke: #1f77b4; stroke-linecap: round"/>
+    <path d="M 275.676599 226.229166  L 272.396599 224.589166  L 275.676599 222.949166  z " clip-path="url(#pd6476613a8)" style="fill: #1f77b4; stroke: #1f77b4; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_3">
+    <path d="M 213.78951 224.589166  L 207.479735 224.589166  " clip-path="url(#pd6476613a8)" style="fill: none; stroke: #1f77b4; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_4">
+    <path d="M 207.479735 224.589166  L 207.479735 188.132691  " clip-path="url(#pd6476613a8)" style="fill: none; stroke: #1f77b4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_9">
+    <path d="M 207.479735 188.132691  Q 207.479735 184.767478 207.479735 182.520299  " clip-path="url(#pd6476613a8)" style="fill: none; stroke: #1f77b4; stroke-linecap: round"/>
+    <path d="M 205.839735 185.800299  L 207.479735 182.520299  L 209.119735 185.800299  z " clip-path="url(#pd6476613a8)" style="fill: #1f77b4; stroke: #1f77b4; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_5">
+    <path d="M 431.827269 132.326242  L 431.827269 84.371957  " clip-path="url(#pd6476613a8)" style="fill: none; stroke: #1f77b4; stroke-linecap: round"/>
+   </g>
+   <g id="line2d_6">
+    <path d="M 431.827269 84.371957  L 134.566787 84.371957  " clip-path="url(#pd6476613a8)" style="fill: none; stroke: #1f77b4; stroke-linecap: round"/>
+   </g>
+   <g id="patch_10">
+    <path d="M 134.566787 84.371957  Q 134.566787 119.987128 134.566787 154.484265  " clip-path="url(#pd6476613a8)" style="fill: none; stroke: #1f77b4; stroke-linecap: round"/>
+    <path d="M 136.206787 151.204265  L 134.566787 154.484265  L 132.926787 151.204265  z " clip-path="url(#pd6476613a8)" style="fill: #1f77b4; stroke: #1f77b4; stroke-linecap: round"/>
+   </g>
+   <g id="text_2">
+    <g clip-path="url(#pd6476613a8)">
+     <!-- $z_{k+1}$ -->
+     <g style="fill: #1f77b4" transform="translate(384.235279 155.403799)">
+      <text font-family="Times New Roman">
+       <tspan x="0" y="-0.5625" style="font-style: italic; font-size: 8.2px; fill: #1f77b4" font-family="Times New Roman">z</tspan>
+       <tspan x="3.210571" y="1.469306" style="font-style: italic; font-size: 5.74px; fill: #1f77b4" font-family="Times New Roman">k</tspan>
+       <tspan x="6.607896" y="1.469306" style="font-size: 5.74px; fill: #1f77b4" font-family="Times New Roman">+</tspan>
+       <tspan x="10.698896" y="1.469306" style="font-size: 5.74px; fill: #1f77b4" font-family="Times New Roman">1</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="text_3">
+    <g clip-path="url(#pd6476613a8)">
+     <!-- $t_k+\Delta t$ -->
+     <g style="fill: #1f77b4" transform="translate(350.435493 197.457935)">
+      <text font-family="Times New Roman">
+       <tspan x="0" y="-0.578125" style="font-style: italic; font-size: 8.2px; fill: #1f77b4" font-family="Times New Roman">t</tspan>
+       <tspan x="17.535131" y="-0.578125" style="font-style: italic; font-size: 8.2px; fill: #1f77b4" font-family="Times New Roman">t</tspan>
+       <tspan x="2.292114" y="1.453681" style="font-style: italic; font-size: 5.74px; fill: #1f77b4" font-family="Times New Roman">k</tspan>
+       <tspan x="6.385546" y="-0.578125" style="font-size: 8.2px; fill: #1f77b4" font-family="Times New Roman">+</tspan>
+       <tspan x="12.229833" y="-0.578125" style="font-size: 8.2px; fill: #1f77b4" font-family="Times New Roman">Δ</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="text_4">
+    <g clip-path="url(#pd6476613a8)">
+     <!-- $z_k$ -->
+     <g style="fill: #1f77b4" transform="translate(204.404735 204.018603)">
+      <text font-family="Times New Roman">
+       <tspan x="0" y="-0.5625" style="font-style: italic; font-size: 8.2px; fill: #1f77b4" font-family="Times New Roman">z</tspan>
+       <tspan x="3.210571" y="1.469306" style="font-style: italic; font-size: 5.74px; fill: #1f77b4" font-family="Times New Roman">k</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="text_5">
+    <g clip-path="url(#pd6476613a8)">
+     <!-- $z_{k+1}$ -->
+     <g style="fill: #1f77b4" transform="translate(264.63 82.239957)">
+      <text font-family="Times New Roman">
+       <tspan x="0" y="-0.5625" style="font-style: italic; font-size: 8.2px; fill: #1f77b4" font-family="Times New Roman">z</tspan>
+       <tspan x="3.210571" y="1.469306" style="font-style: italic; font-size: 5.74px; fill: #1f77b4" font-family="Times New Roman">k</tspan>
+       <tspan x="6.607896" y="1.469306" style="font-size: 5.74px; fill: #1f77b4" font-family="Times New Roman">+</tspan>
+       <tspan x="10.698896" y="1.469306" style="font-size: 5.74px; fill: #1f77b4" font-family="Times New Roman">1</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="patch_11">
+    <path d="M 107.925517 181.402265  L 161.208056 181.402265  L 161.208056 155.602299  L 107.925517 155.602299  z " clip-path="url(#pd6476613a8)" style="fill: #ffffff; stroke: #000000; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_12">
+    <path d="M 178.735208 181.402265  L 236.224263 181.402265  L 236.224263 155.602299  L 178.735208 155.602299  z " clip-path="url(#pd6476613a8)" style="fill: #ffffff; stroke: #1f77b4; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_13">
+    <path d="M 253.050328 181.402265  L 310.539384 181.402265  L 310.539384 155.602299  L 253.050328 155.602299  z " clip-path="url(#pd6476613a8)" style="fill: #ffffff; stroke: #1f77b4; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_14">
+    <path d="M 360.316493 188.33199  L 380.1462 168.502282  L 360.316493 148.672574  L 340.486785 168.502282  z " clip-path="url(#pd6476613a8)" style="fill: #f5f9fd; stroke: #1f77b4; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_15">
+    <path d="M 401.680569 159.808815  L 461.973969 159.808815  L 461.973969 132.326242  L 401.680569 132.326242  z " clip-path="url(#pd6476613a8)" style="fill: #f3f8f1; stroke: #000000; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_16">
+    <path d="M 325.963277 238.330452  L 394.669709 238.330452  L 394.669709 210.847879  L 325.963277 210.847879  z " clip-path="url(#pd6476613a8)" style="fill: #fff8f2; stroke: #000000; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="patch_17">
+    <path d="M 213.78951 238.330452  L 271.278565 238.330452  L 271.278565 210.847879  L 213.78951 210.847879  z " clip-path="url(#pd6476613a8)" style="fill: #ffffff; stroke: #1f77b4; stroke-width: 1.05; stroke-linejoin: miter"/>
+   </g>
+   <g id="text_6">
+    <g clip-path="url(#pd6476613a8)">
+     <text style="font-size: 8.2px; fill: #1f77b4" transform="translate(258.462012 166.178863)" font-family="Times New Roman">Evaluate error</text>
+    </g>
+    <g clip-path="url(#pd6476613a8)">
+     <text style="font-size: 8.2px; fill: #1f77b4" transform="translate(264.374981 174.765545)" font-family="Times New Roman">and events</text>
+    </g>
+   </g>
+   <g id="text_7">
+    <g clip-path="url(#pd6476613a8)">
+     <text style="font-weight: 700; font-size: 11px; text-anchor: middle" x="286.001372" y="67.28272" transform="rotate(-0 286.001372 67.28272)" font-family="Times New Roman">Trial-step acceptance and rejection</text>
+    </g>
+   </g>
+   <g id="text_8">
+    <g clip-path="url(#pd6476613a8)">
+     <text style="font-size: 7.3px; text-anchor: middle" x="134.566787" y="166.329911" transform="rotate(-0 134.566787 166.329911)" font-family="Times New Roman">Accepted state</text>
+    </g>
+   </g>
+   <g id="text_9">
+    <g clip-path="url(#pd6476613a8)">
+     <!-- $z_k,\ t_k$ -->
+     <g transform="translate(126.526787 173.981489)">
+      <text font-family="Times New Roman">
+       <tspan x="0" y="-0.5" style="font-style: italic; font-size: 8px" font-family="Times New Roman">z</tspan>
+       <tspan x="11.010434" y="-0.5" style="font-style: italic; font-size: 8px" font-family="Times New Roman">t</tspan>
+       <tspan x="3.113281" y="1.48225" style="font-style: italic; font-size: 5.6px" font-family="Times New Roman">k</tspan>
+       <tspan x="13.23309" y="1.48225" style="font-style: italic; font-size: 5.6px" font-family="Times New Roman">k</tspan>
+       <tspan x="5.929203" y="-0.5" style="font-size: 8px" font-family="Times New Roman">,</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="text_10">
+    <g clip-path="url(#pd6476613a8)">
+     <text style="font-size: 7.3px; text-anchor: middle" x="207.479735" y="166.329911" transform="rotate(-0 207.479735 166.329911)" font-family="Times New Roman">Predict trial step</text>
+    </g>
+   </g>
+   <g id="text_11">
+    <g clip-path="url(#pd6476613a8)">
+     <!-- $t_k+\Delta t$ -->
+     <g transform="translate(197.839735 174.108364)">
+      <text font-family="Times New Roman">
+       <tspan x="0" y="-0.578125" style="font-style: italic; font-size: 8px" font-family="Times New Roman">t</tspan>
+       <tspan x="17.005766" y="-0.578125" style="font-style: italic; font-size: 8px" font-family="Times New Roman">t</tspan>
+       <tspan x="2.222656" y="1.404125" style="font-style: italic; font-size: 5.6px" font-family="Times New Roman">k</tspan>
+       <tspan x="6.194047" y="-0.578125" style="font-size: 8px" font-family="Times New Roman">+</tspan>
+       <tspan x="11.861234" y="-0.578125" style="font-size: 8px" font-family="Times New Roman">Δ</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="text_12">
+    <g clip-path="url(#pd6476613a8)">
+     <text style="font-size: 7.1px; text-anchor: middle" x="360.316493" y="170.207946" transform="rotate(-0 360.316493 170.207946)" font-family="Times New Roman">Accept trial?</text>
+    </g>
+   </g>
+   <g id="text_13">
+    <g clip-path="url(#pd6476613a8)">
+     <text style="font-size: 7.3px; text-anchor: middle" x="431.827269" y="143.895158" transform="rotate(-0 431.827269 143.895158)" font-family="Times New Roman">Commit trial</text>
+    </g>
+   </g>
+   <g id="text_14">
+    <g clip-path="url(#pd6476613a8)">
+     <!-- $z_{k+1}$ -->
+     <g transform="translate(425.067269 151.546736)">
+      <text font-family="Times New Roman">
+       <tspan x="0" y="-0.5625" style="font-style: italic; font-size: 8px" font-family="Times New Roman">z</tspan>
+       <tspan x="3.113281" y="1.41975" style="font-style: italic; font-size: 5.6px" font-family="Times New Roman">k</tspan>
+       <tspan x="6.407656" y="1.41975" style="font-size: 5.6px" font-family="Times New Roman">+</tspan>
+       <tspan x="10.374687" y="1.41975" style="font-size: 5.6px" font-family="Times New Roman">1</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="text_15">
+    <g clip-path="url(#pd6476613a8)">
+     <text style="font-size: 7.3px; text-anchor: middle" x="360.316493" y="222.411662" transform="rotate(-0 360.316493 222.411662)" font-family="Times New Roman">Reject trial; retain state</text>
+    </g>
+   </g>
+   <g id="text_16">
+    <g clip-path="url(#pd6476613a8)">
+     <!-- $z_k,\ t_k$ -->
+     <g transform="translate(352.276493 230.068372)">
+      <text font-family="Times New Roman">
+       <tspan x="0" y="-0.5" style="font-style: italic; font-size: 8px" font-family="Times New Roman">z</tspan>
+       <tspan x="11.010434" y="-0.5" style="font-style: italic; font-size: 8px" font-family="Times New Roman">t</tspan>
+       <tspan x="3.113281" y="1.48225" style="font-style: italic; font-size: 5.6px" font-family="Times New Roman">k</tspan>
+       <tspan x="13.23309" y="1.48225" style="font-style: italic; font-size: 5.6px" font-family="Times New Roman">k</tspan>
+       <tspan x="5.929203" y="-0.5" style="font-size: 8px" font-family="Times New Roman">,</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="text_17">
+    <g clip-path="url(#pd6476613a8)">
+     <text style="font-size: 7.3px; text-anchor: middle" x="242.534037" y="222.416795" transform="rotate(-0 242.534037 222.416795)" font-family="Times New Roman">Reduce trial step</text>
+    </g>
+   </g>
+   <g id="text_18">
+    <g clip-path="url(#pd6476613a8)">
+     <!-- $\Delta t$ -->
+     <g transform="translate(238.814037 230.437122)">
+      <text font-family="Times New Roman">
+       <tspan x="0" y="-0.578125" style="font-size: 8px" font-family="Times New Roman">Δ</tspan>
+       <tspan x="5.144531" y="-0.578125" style="font-style: italic; font-size: 8px" font-family="Times New Roman">t</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="text_19">
+    <g clip-path="url(#pd6476613a8)">
+     <text style="font-size: 7.7px; text-anchor: middle; fill: #234c70" x="281.794856" y="119.586239" transform="rotate(-0 281.794856 119.586239)" font-family="Times New Roman">An event can change the local coordinate center; the physical state remains continuous.</text>
+    </g>
+   </g>
+   <g id="text_20">
+    <g clip-path="url(#pd6476613a8)">
+     <text style="font-size: 6.8px; text-anchor: middle; fill: #1f77b4" x="391.164279" y="174.903261" transform="rotate(-0 391.164279 174.903261)" font-family="Times New Roman">Accept trial</text>
+    </g>
+   </g>
+   <g id="text_21">
+    <g clip-path="url(#pd6476613a8)">
+     <text style="font-size: 6.9px; text-anchor: start; fill: #1f77b4" x="400.979483" y="196.235449" transform="rotate(-0 400.979483 196.235449)" font-family="Times New Roman">Reject trial; retain current accepted state</text>
+    </g>
+   </g>
+   <g id="text_22">
+    <g clip-path="url(#pd6476613a8)">
+     <!-- $z_k,\ t_k$ -->
+     <g style="fill: #1f77b4" transform="translate(400.979483 204.45177)">
+      <text font-family="Times New Roman">
+       <tspan x="0" y="-0.5" style="font-style: italic; font-size: 7.5px; fill: #1f77b4" font-family="Times New Roman">z</tspan>
+       <tspan x="10.322282" y="-0.5" style="font-style: italic; font-size: 7.5px; fill: #1f77b4" font-family="Times New Roman">t</tspan>
+       <tspan x="2.918701" y="1.358359" style="font-style: italic; font-size: 5.25px; fill: #1f77b4" font-family="Times New Roman">k</tspan>
+       <tspan x="12.406022" y="1.358359" style="font-style: italic; font-size: 5.25px; fill: #1f77b4" font-family="Times New Roman">k</tspan>
+       <tspan x="5.558628" y="-0.5" style="font-size: 7.5px; fill: #1f77b4" font-family="Times New Roman">,</tspan>
+      </text>
+     </g>
+    </g>
+   </g>
+   <g id="text_23">
+    <g clip-path="url(#pd6476613a8)">
+     <text style="font-size: 6.9px; text-anchor: end; fill: #1f77b4" x="187.849326" y="209.414249" transform="rotate(-0 187.849326 209.414249)" font-family="Times New Roman">Retry from retained state</text>
+    </g>
+   </g>
+   <g id="text_24">
+    <g clip-path="url(#pd6476613a8)">
+     <text style="font-size: 6.9px; text-anchor: middle; fill: #1f77b4" x="281.794856" y="93.601304" transform="rotate(-0 281.794856 93.601304)" font-family="Times New Roman">Advance to next accepted state</text>
+    </g>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pd6476613a8">
+   <rect x="75.6" y="45.540836" width="468.72" height="207.070329"/>
+  </clipPath>
+ </defs>
+</svg>

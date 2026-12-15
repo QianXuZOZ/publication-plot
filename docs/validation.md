@@ -1,0 +1,68 @@
+# Verification for the two-skill release
+
+Recorded on 2026-12-15 for shared tools version 1.1.0.
+
+| Check | Result |
+| --- | --- |
+| Data helper regressions | 33 tests passed |
+| Diagram helper regressions | 8 tests passed |
+| Shared clip processing | 13 tests passed |
+| Distribution, isolated imports and backup-aware installation | 3 tests passed |
+| MATLAB R2024b data helper | All 11 test groups passed |
+| Skill metadata | Both skill entrypoints passed the skill-creator validator |
+| Independent packages | Local resources resolve; each helper imports from its own extracted ZIP in an isolated Python process |
+
+The Python environment was Python 3.10.6, Matplotlib 3.10.9 and NumPy 2.2.6.
+Times New Roman and SimSun font files were available. A deliberate missing-font
+fixture exercises fallback reporting; it does not indicate missing system fonts.
+
+## Existing data output
+
+A six-series synthetic Chinese figure, with mixed labels and a legend, was
+rendered using the previous helper at commit `bf58e3a` and the new helper with
+the same default configuration and environment. Both PNG SHA-256 hashes were
+`19b79f50772271a9fcfdad5956728f41441c3e27d87d5dca998275c7aefaeaa8`.
+The comparison driver is `tests/render_data_baseline.py`; provide the two helper
+directories as separate runs. This checks the representative rendering and does
+not replace regression tests for data, scales, limits and protected objects.
+
+## Diagram forward test
+
+An independent use of the skill drew a supplied five-node/five-edge acceptance
+and retry graph. Explicit coordinates, block sizes, blue solid connections and
+magenta dashed rejection/retry connections were retained. There were no extra
+graph edges, no data-plot restyling, and no geometry/font warnings. SVG retained
+nine editable text elements. PDF and PNG rendered at 600 dpi had matching
+4920 × 2940 dimensions with a mean absolute RGB difference of 0.18/255, consistent
+with minor renderer antialiasing differences in this sample.
+
+The bundled topology and control-flow examples have Chinese and English SVG,
+PNG and PDF outputs. They use synthetic content and do not assert real IEEE118
+connectivity or a complete physical control model. PNGs were visually inspected;
+Chinese prose and formulas use separate artists to avoid MathText CJK fallback
+loss. The helper warns if the problematic same-line combination is supplied.
+
+## SVG clipping controls
+
+`skills/scientific-diagram/examples/svg_clip_demo.py` generates a clip comparison
+using explicit toy geometry. Chrome/Chromium headless at 1.5 device scale renders
+the raw and auto-normalized SVGs to identical pixels. The force-removal control
+differs, confirming that the renderer honors the necessary clip. The machine-
+readable result is in the example's `docs/svg-clips/validation.json`.
+
+Independent review added regressions for inherited `unset` stroke widths,
+definitions reused through `use`, marker shorthand, inline clip declarations,
+and animated geometry. Auto mode conservatively preserves ambiguous cases.
+
+## Limits
+
+No Word, PowerPoint or Visio insertion/import test was performed for this release.
+SVG font declarations and browser rendering do not establish Office acceptance.
+Auto clipping deliberately skips stylesheets, transforms and geometry outside
+the supported subset; ordinary Matplotlib SVGs with stylesheet rules may stay
+unchanged. Electrical and algorithmic correctness require the supplied source
+model; layout checks alone cannot prove them.
+
+MATLAB continues to support data plotting. Its measured SVG writer outlines
+text, so it only warns and preserves those exports; the Python diagram helper
+does not claim MATLAB feature parity or reconstruct outlined text.

@@ -389,7 +389,7 @@ class SVGFontChecks(unittest.TestCase):
         ax.plot([0, 1], [-1, 2])
         ax.set_xlabel("Time (ms)")
         ax.set_ylabel("Current (kA)")
-        with patch("pubfig.normalize_svg_fonts", side_effect=AssertionError("SVG-only processing")):
+        with patch("figure_io.normalize_svg_fonts", side_effect=AssertionError("SVG-only processing")):
             paths = export_figure(fig, self.folder / "other-formats", Config(resolution=72),
                                   ("png", "pdf", "eps", "tiff"), generator=__file__)
         self.assertEqual({path.suffix for path in paths}, {".png", ".pdf", ".eps", ".tiff"})

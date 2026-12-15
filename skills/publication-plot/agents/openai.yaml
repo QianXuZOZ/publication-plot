@@ -1,0 +1,4 @@
+interface:
+  display_name: "科研数据绘图"
+  short_description: "MATLAB and Python scientific data plots"
+  default_prompt: "Use $publication-plot to create Chinese scientific data plots with Python, preserve the scientific calculations, recommend a suitable palette, and export SVG, PNG, and PDF."
