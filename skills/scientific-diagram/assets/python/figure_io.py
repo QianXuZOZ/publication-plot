@@ -6,9 +6,11 @@ each installable skill so neither skill imports the other's installation.
 from pathlib import Path
 
 if __package__:
+    from .svg_math import svg_math_export, MODES
     from .svg_fonts import normalize_svg_fonts
     from .svg_clips import normalize_svg_clips
 else:
+    from svg_math import svg_math_export, MODES
     from svg_fonts import normalize_svg_fonts
     from svg_clips import normalize_svg_clips
 
@@ -30,7 +32,8 @@ def record_provenance(output, generator):
 
 def export_files(fig, base_path, formats=("svg", "png", "pdf"), *, resolution=600,
                  generator=None, facecolor=None, svg_office_compatible=True,
-                 latin_font="Times New Roman", cjk_font="SimSun", svg_clip_mode="preserve"):
+                 latin_font="Times New Roman", cjk_font="SimSun", svg_clip_mode="preserve",
+                 svg_math_mode="text"):
     """Save without changing artists, canvas, limits, layout, or typography.
 
     ``facecolor=None`` retains the current figure background. Font normalization
@@ -41,6 +44,8 @@ def export_files(fig, base_path, formats=("svg", "png", "pdf"), *, resolution=60
     formats = tuple(str(fmt).lower().lstrip(".") for fmt in formats)
     if not formats or any(fmt not in {"svg", "png", "pdf", "eps", "tif", "tiff"} for fmt in formats):
         raise ValueError("formats must be PDF, PNG, SVG, EPS, TIF or TIFF")
+    if svg_math_mode not in MODES:
+        raise ValueError("svg_math_mode must be text, path or all_path")
     if svg_clip_mode not in {"preserve", "auto", "remove"}:
         raise ValueError("svg_clip_mode must be preserve, auto or remove")
     if not isinstance(svg_office_compatible, bool):
@@ -51,12 +56,14 @@ def export_files(fig, base_path, formats=("svg", "png", "pdf"), *, resolution=60
     paths = []
     for fmt in formats:
         output = base.parent / f"{base.name}.{fmt}"
-        fig.savefig(output, format=fmt, dpi=resolution,
-                    facecolor=fig.get_facecolor() if facecolor is None else facecolor,
-                    bbox_inches=None)
+        from contextlib import nullcontext
+        with svg_math_export(svg_math_mode) if fmt == "svg" else nullcontext():
+            fig.savefig(output, format=fmt, dpi=resolution,
+                        facecolor=fig.get_facecolor() if facecolor is None else facecolor,
+                        bbox_inches=None)
         record_provenance(output, generator or __file__)
         if fmt == "svg":
-            if svg_office_compatible:
+            if svg_office_compatible and svg_math_mode != "all_path":
                 normalize_svg_fonts(output, latin_font=latin_font, cjk_font=cjk_font)
             if svg_clip_mode != "preserve":
                 normalize_svg_clips(output, mode=svg_clip_mode)

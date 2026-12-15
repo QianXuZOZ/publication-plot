@@ -200,9 +200,15 @@ class Config:
     grid: bool = False
     svg_office_compatible: bool = True
     svg_clip_mode: str = "preserve"
+    svg_math_mode: str = "text"
+    math_fontset: str = "custom"
 
     def __post_init__(self):
         _language(self.language)
+        if self.svg_math_mode not in {"text", "path", "all_path"}:
+            raise ValueError("svg_math_mode must be text, path or all_path")
+        if self.math_fontset not in {"custom", "stix", "stixsans", "dejavuserif", "dejavusans", "cm"}:
+            raise ValueError("unsupported math_fontset")
         if not isinstance(self.svg_office_compatible, bool):
             raise ValueError("svg_office_compatible must be a bool")
         if self.svg_clip_mode not in {"preserve", "auto", "remove"}:
@@ -245,7 +251,7 @@ def publication_style(cfg: Config):
         "axes.linewidth": cfg.axes_line_width, "axes.grid": cfg.grid,
         "axes.prop_cycle": cycler(color=cfg.colors), "lines.linewidth": cfg.line_width,
         "lines.markersize": cfg.marker_size, "text.usetex": False,
-        "mathtext.fontset": "custom", "mathtext.rm": cfg.latin_font,
+        "mathtext.fontset": cfg.math_fontset, "mathtext.rm": cfg.latin_font,
         "mathtext.it": cfg.latin_font + ":italic", "mathtext.bf": cfg.latin_font + ":bold",
         "pdf.fonttype": 42, "ps.fonttype": 42, "svg.fonttype": "none",
         "savefig.dpi": cfg.resolution, "savefig.bbox": None,
@@ -398,4 +404,4 @@ def export_figure(fig, base_path, cfg: Config, formats=("svg", "png", "pdf"), *,
                             generator=generator or __file__, facecolor="white" if restyle else None,
                             svg_office_compatible=cfg.svg_office_compatible,
                             latin_font=cfg.latin_font, cjk_font=cfg.cjk_font,
-                            svg_clip_mode=cfg.svg_clip_mode)
+                            svg_clip_mode=cfg.svg_clip_mode, svg_math_mode=cfg.svg_math_mode)

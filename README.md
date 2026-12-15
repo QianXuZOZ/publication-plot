@@ -187,3 +187,7 @@ Python 导出的 SVG 默认启用 Office 字体族兼容处理。此处理只改
 </details>
 
 每页的 PDF/SVG/PNG 可单独下载。全部图库图片的生成文件记录在 [docs/gallery/README.md](docs/gallery/README.md)，可通过 [`examples/draw_bilingual_gallery.py`](examples/draw_bilingual_gallery.py) 重新生成。
+
+### Math and bilingual diagram export
+
+Chinese diagrams and flowcharts default to SimSun/宋体 + Times New Roman; English ordinary text defaults to Times New Roman alone. The scientific-diagram helper uses an independent STIX math fontset and `svg_math_mode="path"` by default. Data figures keep their previous defaults but can opt in with `Config(svg_math_mode="path", math_fontset="stix")`. Only SVG uses the outline mode. Ordinary text remains editable when separate from MathText.

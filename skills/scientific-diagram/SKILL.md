@@ -11,7 +11,7 @@ Use this skill for topology and network diagrams, control block diagrams, algori
 
 - For a new diagram, use Python, Chinese labels (`language="zh"`), editable SVG, PNG at 600 dpi, and PDF. Honor an explicit language, backend, export format, or project convention.
 - The default `3.5 × 2.5` figure size is in inches and is a useful starting point, not a universal journal requirement. Keep explicit project or publication dimensions and styles.
-- Use Times New Roman for Latin text, numerals, and units; use SimSun for Chinese text. Office-compatible SVG output may use the localized CJK family name `宋体`; this changes SVG font declarations, not the Python plotting font.
+- Chinese diagrams and flowcharts: SimSun (宋体) for Chinese, Times New Roman for Latin text, numerals, and units. English diagrams and flowcharts: Times New Roman for ordinary text, with Chinese fallback only when explicitly retained. The SVG uses independent localized `宋体` and Times New Roman font declarations. Default math fontset is STIX, independent of ordinary text; default `svg_math_mode="path"` outlines only formulas. Explicit font overrides win; report missing fonts.
 - Defaults for power and signal colors are black and `#1f77b4`. They are configurable; apply them only when those roles are present. Choose event highlights from supplied meaning and keep them configurable.
 - Default SVG clip handling is `preserve`. `auto` is opt-in and checks only supported primitive geometry. `remove` is an explicit force operation that warns the appearance may change.
 

@@ -8,7 +8,7 @@ Copy files from the installed skill's `assets/python/` into the target project a
 
 - `diagram.py` for diagram components, routing, validation, and export.
 - `figure_io.py` for export and image provenance support.
-- `svg_fonts.py` and `svg_clips.py` for SVG normalization used by export.
+- `svg_fonts.py`, `svg_clips.py`, and `svg_math.py` for SVG normalization and math-only outlines used by export.
 
 Keep these files together in the project helper directory; do not import from another installed skill or from the monorepo's `shared/` source tree. If using colors from the shared palette catalog, also copy the catalog and its license notices into the project. A palette is optional and not a prerequisite for drawing diagrams.
 
@@ -22,6 +22,7 @@ DiagramConfig(
     font_size=9, line_width=0.9, resolution=600,
     svg_office_compatible=True, svg_clip_mode="preserve",
     latin_font="Times New Roman", cjk_font="SimSun",
+    math_fontset="stix", svg_math_mode="path",
     power_color="black", signal_color="#1f77b4",
 )
 ```
@@ -64,8 +65,7 @@ Keep Chinese prose and MathText formulas in separate `Text` artists when they
 would otherwise share a line. Matplotlib's math parser can bypass the ordinary
 CJK font fallback for a string containing `$...$`; this is a rendering issue
 before SVG normalization, so changing SVG family names cannot recover a missing
-glyph. The helper warns about this input. The control example composes prose
-and formulas as separate artists without converting text to paths.
+glyph. The helper warns about this input. The control example composes prose and formulas as separate artists. SVG export defaults to outlining only MathText; ordinary text remains editable. Set svg_math_mode="text" for legacy editable math, or "all_path" for all outlines. The math fontset is independent of the Latin font.
 
 For clip behavior and the same-renderer positive/negative control, run
 `python examples/svg_clip_demo.py` from the skill directory and inspect
@@ -82,3 +82,7 @@ The supported new-drawing path is Python. If MATLAB is explicitly requested, wor
 Export requested formats from the same source figure. Inspect the SVG text and vector structure as well as a PNG preview at final size; check endpoints, crossings, junction dots, labels, line visibility, and clipping. Compare PDF and PNG appearance when both are requested. Keep existing fonts, sizes, and styles unless the task specifies a change.
 
 Image generation requires a `README.md` beside the output images that maps the generating code path to each output filename. The bundled export helper maintains this provenance entry; check that it names the actual generator and does not duplicate existing entries. An SVG and a raster preview cannot prove that the diagram matches a physical or algorithmic model: compare with the user-supplied source and report any remaining ambiguity.
+
+## Font defaults and equation portability
+
+Chinese flowcharts/schematics: SimSun plus Times New Roman. English ordinary labels: Times New Roman alone. STIX is the independent default math fontset; `math_fontset="custom"` restores the configured Latin math mapping. The SVG Chinese family is `宋体`. An optional STIXGeneral Latin font must be installed and recognized by Office. Math-only outlining is scoped to SVG, not PDF or PNG. Mixed prose/math in a single MathText artist is outlined as a whole; separate artists keep prose editable. Matplotlib's private SVG renderer interface is used and must be regression tested against its installed version.

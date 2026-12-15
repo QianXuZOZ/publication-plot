@@ -128,3 +128,7 @@ The PNG references were visually inspected. Browser, Inkscape, Word and
 PowerPoint rendering were not tested in this change. SVG text nodes remain
 editable in the file; an Office picture object is not itself a text editor,
 and conversion to Office drawing shapes needs separate validation.
+
+## Selective equation outlines
+
+The font normalizer still never outlines text. The shared SVG exporter separately supports `svg_math_mode="text"` (data default), `"path"` (math-only), and `"all_path"`. Choose `math_fontset="stix"` independently of the ordinary Latin font. MathText renderer calls are outlined in path mode; prose in the same MathText call is also outlined, so use separate text artists for editable prose. The historical adapter in `svg_math.py` only processes explicitly positioned, marked Matplotlib equations; it does not infer math from generic tspans or replace missing fonts. TeX remains subject to Matplotlib's native renderer behavior.

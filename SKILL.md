@@ -82,7 +82,7 @@ The helper keeps configured semantic text sizes in manual mode and preserves tag
 
 ## Python integration
 
-Copy `assets/python/pubfig.py`, `figure_io.py`, `svg_fonts.py`, and `svg_clips.py`, plus `assets/palette-catalog.json` and the `assets/palette-licenses/` notices into the project's plotting-helper directory as needed; preserve local customizations. Put the catalog alongside the copied helpers. Apply `publication_style(cfg)` before creating artists, then call `apply_style`, `validate`, and `export_figure` after setting labels. `format_label` applies the shared unit convention. Detailed runnable integration is in the Python reference.
+Copy `assets/python/pubfig.py`, `figure_io.py`, `svg_fonts.py`, `svg_clips.py`, and `svg_math.py`, plus `assets/palette-catalog.json` and the `assets/palette-licenses/` notices into the project's plotting-helper directory as needed; preserve local customizations. Put the catalog alongside the copied helpers. Apply `publication_style(cfg)` before creating artists, then call `apply_style`, `validate`, and `export_figure` after setting labels. `format_label` applies the shared unit convention. Detailed runnable integration is in the Python reference.
 
 `export_figure(..., restyle=False)` only exports the already styled figure and
 applies configured SVG compatibility. It preserves canvas, background, fonts,
@@ -100,3 +100,7 @@ Validate typography, dimensions, labels/units, line visibility, and layout at fi
 Whenever code generates an image, including a preview or regenerated output, immediately update a README in that image's directory with the generating code path and output image filename. Preserve manually written content and update existing entries without duplication. The bundled export helpers maintain their own provenance entries; supply the actual plotting script as generator when supported.
 
 Report the selected backend/language, main plotting-only changes, output paths, and material unresolved warnings.
+
+### SVG math portability
+
+For formulas with hats, dots, superscripts or fractions, select `Config(svg_math_mode="path", math_fontset="stix")` to retain ordinary text and outline mathematical glyphs. The data helper keeps its existing `text` and `custom` defaults for backward compatibility. Separate plain prose and MathText artists when mixed text must remain editable.

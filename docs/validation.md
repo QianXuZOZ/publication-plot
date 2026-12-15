@@ -66,3 +66,7 @@ model; layout checks alone cannot prove them.
 MATLAB continues to support data plotting. Its measured SVG writer outlines
 text, so it only warns and preserves those exports; the Python diagram helper
 does not claim MATLAB feature parity or reconstruct outlined text.
+
+## Follow-up 1.2.0 scope
+
+The earlier results above apply to 1.1.0 only. New selective SVG formula export has dedicated regression tests. Office/Visio insertion/import remains a manual acceptance step and is not claimed by automated tests.

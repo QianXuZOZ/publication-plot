@@ -137,3 +137,5 @@ Python 导出的 SVG 默认启用 Office 字体族兼容处理。此处理只改
 </details>
 
 每页的 PDF/SVG/PNG 可单独下载。全部图库图片的生成文件记录在 [docs/gallery/README.md](docs/gallery/README.md)，可通过 [`examples/draw_bilingual_gallery.py`](examples/draw_bilingual_gallery.py) 重新生成。
+
+Optional `Config(svg_math_mode="path", math_fontset="stix")` enables math-only SVG outlines; legacy data defaults are retained.

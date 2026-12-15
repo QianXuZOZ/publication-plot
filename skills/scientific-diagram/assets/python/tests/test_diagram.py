@@ -128,7 +128,7 @@ class DiagramTests(unittest.TestCase):
                           markersize=8, linewidth=2.5)
         ax.set_facecolor("#f7f5ef")
         explicit_math = ax.text(1.2, 1.3, r"$y^2$", math_fontfamily="dejavusans")
-        diagram = Diagram(DiagramConfig(resolution=120, svg_office_compatible=False), ax=ax)
+        diagram = Diagram(DiagramConfig(resolution=120, svg_office_compatible=False, math_fontset="custom"), ax=ax)
         helper_math = diagram.text((1.6, -1.2), r"$z_k$", color="purple")
         math_rc_before = {key: matplotlib.rcParams[key] for key in
                           ("mathtext.fontset", "mathtext.rm", "mathtext.it", "mathtext.bf")}
@@ -181,7 +181,7 @@ class DiagramTests(unittest.TestCase):
     def test_helpers_run_from_a_standalone_copied_directory(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
-            for name in ("diagram.py", "figure_io.py", "svg_fonts.py", "svg_clips.py"):
+            for name in ("diagram.py", "figure_io.py", "svg_fonts.py", "svg_clips.py", "svg_math.py"):
                 shutil.copy2(ASSET_DIR / name, target / name)
             env = os.environ.copy()
             env.pop("PYTHONPATH", None)

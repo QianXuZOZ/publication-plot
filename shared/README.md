@@ -14,3 +14,5 @@ The data plotting API remains in `skills/publication-plot`; the diagram API and
 geometry/connection checks remain in `skills/scientific-diagram`. The common
 export function performs no artist styling, geometry changes or canvas resizing.
 Font processing remains SVG-only. Clip processing defaults to `preserve`.
+
+`svg_math.py` supplies the optional math-only SVG renderer adapter and conservative marked legacy formula repair. The diagram defaults to STIX equations and math-only outlines; data plotting keeps its original math defaults.

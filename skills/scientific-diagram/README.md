@@ -29,3 +29,5 @@
 - [SVG 裁剪对照](examples/svg_clip_demo.py) · [验证说明](docs/svg-clips/README.md)
 
 项目集成时，从已安装技能目录的 `assets/python/` 一起复制 `diagram.py`、`figure_io.py`、`svg_fonts.py` 和 `svg_clips.py`。保持项目辅助代码自包含；只有确实采用调色板目录中的颜色时才复制调色板目录及其许可说明。图像生成后，应在输出图像所在目录的 `README.md` 中记录生成代码和图像文件的对应关系。
+
+Chinese flowcharts and diagrams default to SimSun/宋体 plus Times New Roman; English ordinary labels use Times New Roman. STIX math fontset and math-only SVG outlining are independent defaults. Set `svg_math_mode="text"` to opt out or `math_fontset="custom"` for the legacy Latin math mapping.

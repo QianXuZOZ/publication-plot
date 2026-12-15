@@ -38,8 +38,14 @@ class DiagramConfig:
     cjk_font: str = "SimSun"
     power_color: str = "black"
     signal_color: str = "#1f77b4"
+    math_fontset: str = "stix"
+    svg_math_mode: str = "path"
 
     def __post_init__(self) -> None:
+        if self.svg_math_mode not in {"text", "path", "all_path"}:
+            raise ValueError("svg_math_mode must be text, path or all_path")
+        if self.math_fontset not in {"custom", "stix", "stixsans", "dejavuserif", "dejavusans", "cm"}:
+            raise ValueError("unsupported math_fontset")
         if self.kind not in {"diagram", "topology"}:
             raise ValueError("kind must be 'diagram' or 'topology'")
         if self.language not in {"zh", "en"}:
@@ -148,7 +154,8 @@ def _runtime_font_warnings(fig, cfg: DiagramConfig) -> list[str]:
                 cache[family] = (None, set())
         return cache[family]
 
-    for family in dict.fromkeys((cfg.latin_font, cfg.cjk_font)):
+    needs_cjk = cfg.language == "zh" or any(any(_is_cjk_char(ch) for ch in artist.get_text()) for artist in texts)
+    for family in dict.fromkeys((cfg.latin_font, cfg.cjk_font) if needs_cjk else (cfg.latin_font,)):
         if load_font(family)[0] is None:
             messages.append(f"configured font {family!r} is not installed; Matplotlib may substitute a font")
 
@@ -241,8 +248,9 @@ class Diagram:
 
     def _font_kwargs(self, **overrides) -> dict[str, Any]:
         result = {"fontsize": self.cfg.font_size,
-                  "fontfamily": [self.cfg.latin_font, self.cfg.cjk_font],
-                  "math_fontfamily": "custom"}
+                  "fontfamily": ([self.cfg.latin_font, self.cfg.cjk_font]
+                                  if self.cfg.language == "zh" else [self.cfg.latin_font]),
+                  "math_fontfamily": self.cfg.math_fontset}
         result.update(overrides)
         return result
 
@@ -250,6 +258,8 @@ class Diagram:
                    ha="center", va="center", zorder=4, clip_on=True, **styles) -> Text:
         if not isinstance(value, str):
             raise TypeError("text and labels must be strings")
+        if any(_is_cjk_char(ch) for ch in value) and "fontfamily" not in styles:
+            styles["fontfamily"] = [self.cfg.latin_font, self.cfg.cjk_font]
         text = Text(x=float(xy[0]), y=float(xy[1]), text=value,
                     color=color, ha=ha, va=va, zorder=zorder, clip_on=clip_on,
                     **self._font_kwargs(fontsize=fontsize or self.cfg.font_size, **styles))
@@ -715,7 +725,7 @@ def export_diagram(fig, base, cfg: DiagramConfig | None = None, *,
                    formats=("svg", "png", "pdf"), generator=None) -> list[Path]:
     """Purely export a figure through the local shared file/SVG helper.
 
-    The export uses editable SVG text. It does not apply a plot style or change
+    Ordinary SVG text remains editable; MathText outlines follow svg_math_mode. It does not apply a plot style or change
     figure geometry, colors, markers, fonts, or limits.
     """
     cfg = cfg or DiagramConfig()
@@ -737,7 +747,7 @@ def export_diagram(fig, base, cfg: DiagramConfig | None = None, *,
                             generator=generator, facecolor=None,
                             svg_office_compatible=cfg.svg_office_compatible,
                             latin_font=cfg.latin_font, cjk_font=cfg.cjk_font,
-                            svg_clip_mode=cfg.svg_clip_mode)
+                            svg_clip_mode=cfg.svg_clip_mode, svg_math_mode=cfg.svg_math_mode)
 
 
 __all__ = ["DiagramConfig", "Diagram", "export_diagram"]
