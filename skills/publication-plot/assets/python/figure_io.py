@@ -6,12 +6,14 @@ import sys
 from tempfile import TemporaryDirectory
 
 if __package__:
+    from .panel_captions import validate_panel_captions
     from .svg_math import svg_math_export, MODES
     from .svg_fonts import normalize_svg_fonts
     from .svg_clips import normalize_svg_clips
     from .svg_nowrap import normalize_svg_nowrap
     from .validate_svg import VERSION, preflight, capture_svg_text, validate_svg
 else:
+    from panel_captions import validate_panel_captions
     from svg_math import svg_math_export, MODES
     from svg_fonts import normalize_svg_fonts
     from svg_clips import normalize_svg_clips
@@ -45,7 +47,7 @@ def record_provenance(output, generator, validation=None):
 def _check_imports():
     directory = Path(__file__).resolve().parent
     report = preflight(directory)
-    for fn in (svg_math_export, normalize_svg_fonts, normalize_svg_clips,
+    for fn in (validate_panel_captions, svg_math_export, normalize_svg_fonts, normalize_svg_clips,
                normalize_svg_nowrap, preflight, capture_svg_text, validate_svg):
         module = sys.modules.get(fn.__module__)
         path = getattr(module, "__file__", None)
@@ -96,6 +98,7 @@ def export_validated_svg(fig, output, *, resolution=600, generator=None,
         if report["preflight"]["status"] != "pass":
             report["errors"] = report["preflight"]["errors"]
             raise SVGValidationError("SVG helper preflight failed")
+        report["panel_captions"] = validate_panel_captions(fig)
         with TemporaryDirectory(prefix=".svg-gate-", dir=output.parent) as folder:
             staged = Path(folder) / output.name
             with svg_math_export(svg_math_mode), capture_svg_text() as events:
@@ -165,6 +168,7 @@ def export_files(fig, base_path, formats=("svg", "png", "pdf"), *, resolution=60
                                  svg_math_mode=svg_math_mode, svg_visio_no_wrap=svg_visio_no_wrap,
                                  math_fontset=math_fontset, vector_only=vector_only, language=language)
         else:
+            validate_panel_captions(fig)
             fig.savefig(output, format=fmt, dpi=resolution,
                         facecolor=fig.get_facecolor() if facecolor is None else facecolor,
                         bbox_inches=None)

@@ -16,6 +16,45 @@ Use this skill for topology and network diagrams, control block diagrams, algori
 - Enable Visio text no-wrap only when the user explicitly requests 防换行 / no-wrap / preventing automatic line breaks. Keep `svg_visio_no_wrap=False` otherwise, even for an Office/Visio-compatible SVG. When explicitly requested set `svg_visio_no_wrap=True`; insert U+2060 Word Joiner only in safe editable single-line labels at SVG export, after font normalization. Do not insert invisible characters into source labels, PDF or PNG. Preserve marked equations, positioned text, explicit multiline labels and protected elements. Report skipped text and note that copy/search and target-app behavior can differ.
 - Default SVG clip handling is `preserve`. `auto` is opt-in and checks only supported primitive geometry. `remove` is an explicit force operation that warns the appearance may change.
 
+## Panel labels / subfigure captions (子图标题)
+
+For a new multi-panel figure or a requested caption-layout revision, resolve the
+figure-level position from `language`. Explicit current-task position, font,
+spacing and journal requirements win; do not silently change existing captions.
+
+- **Chinese (`language="zh"`, default):** place each `(a) 子图说明` below its
+  corresponding panel or panel group, horizontally centered (`ha="center"`).
+  Put it **after** the X tick labels and X-axis title, not between them. Allow
+  0.15–0.22 in of clear space below the X-axis title (or the lowest panel
+  decoration when there is no X-axis title) and 0.22–0.30 in from the caption
+  bottom to the next lower panel's top frame. Use the same text hierarchy,
+  typically 9.0–9.5 pt, regular weight, SimSun + Times New Roman.
+- **English (`language="en"`):** place each `(a) Fault location` above its
+  panel, left-aligned at the outer upper-left frame, with 4–5 pt clearance.
+  Use sentence case for descriptive prose; retain scientific symbols, acronym
+  and unit case. Reserve a separate row above all top panel captions for any
+  shared top legend. Only if compact placement is explicitly requested and
+  the inner top-left is clear, use the bare `(a)` marker inside the panel.
+- **Uniformity:** apply one placement convention throughout a figure unless
+  mixed placement is explicitly requested. For a group, use the union of its
+  member axes or the enclosing schematic region, not the whole figure.
+  Never squeeze the space by overlapping labels, axes or neighboring groups;
+  adjust margins, row heights or figure size within the user's constraints.
+  When `svg_math_mode="path"` (diagram default), separate plain text (including
+  Chinese and the panel marker) and pure MathText into independent Text
+  artists, visually aligned as one caption. Avoid needless `$...$` in plain
+  captions.
+
+Use `assets/python/panel_captions.py` for new Matplotlib multi-panel captions.
+Register all panels in one `add_panel_captions(fig, panels, language=cfg.language, ...)`
+call after final styling and layout. The helper places measured text at 0.18 in
+or 4.5 pt, checks alignment, margins, lower-row clearance (0.22–0.30 in) and conflicts;
+the common exporter rechecks registered captions. Fix layout failures and
+rebuild the caption set, rather than bypassing validation. For manual placement
+(including MATLAB or other backends), check these same rules on the actual
+final-size render; this geometry check is not automatic for arbitrary existing
+text. See [the API reference](references/api-and-export.md) for usage, grouped panels, and explicit overrides.
+
 ## Identify the requested operation
 
 Decide whether the user wants a read-only audit, a style change, a repair, or a new diagram. Preserve existing geometry, endpoints, branches, semantic colors, line widths, markers, and fonts unless the user asks to change a specific property. A style request may change only the requested appearance; a repair should stay local to the named defect and be checked against the supplied model or source. Never run an existing diagram through a data-plot styling routine.
@@ -54,9 +93,9 @@ When integrating the helper into a project, copy the needed files from this inst
 - Record each generated image in a `README.md` beside the image, mapping the generating code path to the output filename.
 - State what was audited or changed, output paths, unresolved semantic questions, and whether visual and target-application checks were performed. Do not describe case-specific Visio reports as general proof. The bundled examples have not been verified in Office or Visio.
 
-## Mandatory SVG acceptance gate (shared version 1.3.0)
+## Mandatory SVG acceptance gate (shared version 1.4.0)
 
-For every Python-generated SVG requested as a final deliverable, use the current, coherent helper bundle. Copy the entrypoint and all shared Python helpers together: `figure_io.py`, `svg_fonts.py`, `svg_clips.py`, `svg_math.py`, `svg_nowrap.py`, `validate_svg.py`, and `svg_gate_manifest.json`. Keep them in one directory. Run `python <helper-dir>/validate_svg.py --preflight <helper-dir>` before modifying a project's export code. If preflight fails, refresh the bundle; do not silently use old helpers.
+For every Python-generated SVG requested as a final deliverable, use the current, coherent helper bundle. Copy the entrypoint and all shared Python helpers together: `figure_io.py`, `svg_fonts.py`, `svg_clips.py`, `svg_math.py`, `svg_nowrap.py`, `validate_svg.py`, `panel_captions.py`, and `svg_gate_manifest.json`. Keep them in one directory. Run `python <helper-dir>/validate_svg.py --preflight <helper-dir>` before modifying a project's export code. If preflight fails, refresh the bundle; do not silently use old helpers.
 
 Use the supplied export function, or call `figure_io.export_validated_svg` for the SVG stage of an existing project exporter; keep its other formats, metadata and caption logic. Do not deliver a raw `fig.savefig(..., format="svg")` result as a compliant SVG. The gate stages the SVG, records real Matplotlib text/math render events, applies the selected normalization, verifies the final XML and issues a matching SHA-256 receipt only on success. A failed attempt raises an exception, writes `<name>.svg.validation.failed.json` and does not overwrite an existing validated SVG. The failure marker blocks delivery until a successful re-export clears it.
 

@@ -188,7 +188,7 @@ class DiagramTests(unittest.TestCase):
     def test_helpers_run_from_a_standalone_copied_directory(self):
         with tempfile.TemporaryDirectory() as directory:
             target = Path(directory)
-            for name in ("diagram.py", "figure_io.py", "svg_fonts.py", "svg_clips.py", "svg_math.py", "svg_nowrap.py", "validate_svg.py", "svg_gate_manifest.json"):
+            for name in ("diagram.py", "figure_io.py", "svg_fonts.py", "svg_clips.py", "svg_math.py", "svg_nowrap.py", "validate_svg.py", "panel_captions.py", "svg_gate_manifest.json"):
                 shutil.copy2(ASSET_DIR / name, target / name)
             env = os.environ.copy()
             env.pop("PYTHONPATH", None)

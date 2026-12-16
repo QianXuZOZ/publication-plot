@@ -34,6 +34,45 @@ Use the backend explicitly requested by the user or indicated by their input (`.
 - Check installed fonts. If SimSun or Times New Roman is unavailable, report the missing font and the actual fallback. Do not silently claim the requested font was used. Prefer an installed Song-style Chinese fallback and an installed Times-compatible Latin fallback, and clearly report any substitution.
 - Default MATLAB interpreter is `tex`; Python uses `text.usetex=False` with Times mathtext. Full LaTeX rendering is opt-in because it can override the chosen fonts and fail on Chinese. Check actual exported appearance when using formulas or mixed scripts.
 
+## Panel labels / subfigure captions (子图标题)
+
+For a new multi-panel figure or a requested caption-layout revision, resolve the
+figure-level position from `language`. Explicit current-task position, font,
+spacing and journal requirements win; do not silently change existing captions.
+
+- **Chinese (`language="zh"`, default):** place each `(a) 子图说明` below its
+  corresponding panel or panel group, horizontally centered (`ha="center"`).
+  Put it **after** the X tick labels and X-axis title, not between them. Allow
+  0.15–0.22 in of clear space below the X-axis title (or the lowest panel
+  decoration when there is no X-axis title) and 0.22–0.30 in from the caption
+  bottom to the next lower panel's top frame. Use the same text hierarchy,
+  typically 9.0–9.5 pt, regular weight, SimSun + Times New Roman.
+- **English (`language="en"`):** place each `(a) Fault location` above its
+  panel, left-aligned at the outer upper-left frame, with 4–5 pt clearance.
+  Use sentence case for descriptive prose; retain scientific symbols, acronym
+  and unit case. Reserve a separate row above all top panel captions for any
+  shared top legend. Only if compact placement is explicitly requested and
+  the inner top-left is clear, use the bare `(a)` marker inside the panel.
+- **Uniformity:** apply one placement convention throughout a figure unless
+  mixed placement is explicitly requested. For a group, use the union of its
+  member axes or the enclosing schematic region, not the whole figure.
+  Never squeeze the space by overlapping labels, axes or neighboring groups;
+  adjust margins, row heights or figure size within the user's constraints.
+  When `svg_math_mode="path"` (diagram default), separate plain text (including
+  Chinese and the panel marker) and pure MathText into independent Text
+  artists, visually aligned as one caption. Avoid needless `$...$` in plain
+  captions.
+
+Use `assets/python/panel_captions.py` for new Matplotlib multi-panel captions.
+Register all panels in one `add_panel_captions(fig, panels, language=cfg.language, ...)`
+call after final styling and layout. The helper places measured text at 0.18 in
+or 4.5 pt, checks alignment, margins, lower-row clearance (0.22–0.30 in) and conflicts;
+the common exporter rechecks registered captions. Fix layout failures and
+rebuild the caption set, rather than bypassing validation. For manual placement
+(including MATLAB or other backends), check these same rules on the actual
+final-size render; this geometry check is not automatic for arbitrary existing
+text. See [the Python workflow](references/python-workflow.md) for usage, grouped panels, and explicit overrides.
+
 ## Choose publication settings
 
 Honor explicit choices; otherwise use `ieee-column`, `ggsci-aaas`, vector SVG and PDF plus 600 dpi PNG, marker-free curves, white background, and grid off. Export all three formats (`svg`, `png`, `pdf`) for each figure by default. Profiles: `ieee-column`, `ieee-wide`, `mdpi-column`, `mdpi-wide`. Keep sizes in points at final publication dimensions.
@@ -82,7 +121,7 @@ The helper keeps configured semantic text sizes in manual mode and preserves tag
 
 ## Python integration
 
-Copy `assets/python/pubfig.py`, `figure_io.py`, `svg_fonts.py`, `svg_clips.py`, `svg_math.py`, `svg_nowrap.py`, `validate_svg.py`, and `svg_gate_manifest.json`, plus `assets/palette-catalog.json` and the `assets/palette-licenses/` notices into the project's plotting-helper directory as needed; preserve local customizations. Put the catalog alongside the copied helpers. Apply `publication_style(cfg)` before creating artists, then call `apply_style`, `validate`, and `export_figure` after setting labels. `format_label` applies the shared unit convention. Detailed runnable integration is in the Python reference.
+Copy `assets/python/pubfig.py`, `figure_io.py`, `svg_fonts.py`, `svg_clips.py`, `svg_math.py`, `svg_nowrap.py`, `validate_svg.py`, `panel_captions.py`, and `svg_gate_manifest.json`, plus `assets/palette-catalog.json` and the `assets/palette-licenses/` notices into the project's plotting-helper directory as needed; preserve local customizations. Put the catalog alongside the copied helpers. Apply `publication_style(cfg)` before creating artists, then call `apply_style`, `validate`, and `export_figure` after setting labels. `format_label` applies the shared unit convention. Detailed runnable integration is in the Python reference.
 
 `export_figure(..., restyle=False)` only exports the already styled figure and
 applies configured SVG compatibility. It preserves canvas, background, fonts,
@@ -111,9 +150,9 @@ For formulas with hats, dots, superscripts or fractions, select `Config(svg_math
 
 For an existing SVG, use the optional `assets/python/svg_nowrap.py` CLI with `--output` for a separate copy. See [Office SVG reference](references/svg-office.md).
 
-## Mandatory SVG acceptance gate (shared version 1.3.0)
+## Mandatory SVG acceptance gate (shared version 1.4.0)
 
-For every Python-generated SVG requested as a final deliverable, use the current, coherent helper bundle. Copy the entrypoint and all shared Python helpers together: `figure_io.py`, `svg_fonts.py`, `svg_clips.py`, `svg_math.py`, `svg_nowrap.py`, `validate_svg.py`, and `svg_gate_manifest.json`. Keep them in one directory. Run `python <helper-dir>/validate_svg.py --preflight <helper-dir>` before modifying a project's export code. If preflight fails, refresh the bundle; do not silently use old helpers.
+For every Python-generated SVG requested as a final deliverable, use the current, coherent helper bundle. Copy the entrypoint and all shared Python helpers together: `figure_io.py`, `svg_fonts.py`, `svg_clips.py`, `svg_math.py`, `svg_nowrap.py`, `validate_svg.py`, `panel_captions.py`, and `svg_gate_manifest.json`. Keep them in one directory. Run `python <helper-dir>/validate_svg.py --preflight <helper-dir>` before modifying a project's export code. If preflight fails, refresh the bundle; do not silently use old helpers.
 
 Use the supplied export function, or call `figure_io.export_validated_svg` for the SVG stage of an existing project exporter; keep its other formats, metadata and caption logic. Do not deliver a raw `fig.savefig(..., format="svg")` result as a compliant SVG. The gate stages the SVG, records real Matplotlib text/math render events, applies the selected normalization, verifies the final XML and issues a matching SHA-256 receipt only on success. A failed attempt raises an exception, writes `<name>.svg.validation.failed.json` and does not overwrite an existing validated SVG. The failure marker blocks delivery until a successful re-export clears it.
 

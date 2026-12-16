@@ -262,7 +262,7 @@ def publication_style(cfg: Config):
 
 
 def _preserved(artist):
-    return artist.get_gid() == "pubfig-preserve" or (
+    return getattr(artist, "_pubfig_panel_caption", False) or artist.get_gid() == "pubfig-preserve" or (
         getattr(artist, "axes", None) is not None
         and artist.axes.get_gid() == "pubfig-preserve")
 

@@ -102,3 +102,20 @@ MATLAB validation reapplies safe style settings and reports semantic warnings. P
 - Immediately maintain a README provenance entry in every output image directory with output filename and generating code path, preserving manual content and avoiding duplicate entries. Include previews and regenerated outputs.
 
 English descriptive axis and colorbar labels use sentence case: capitalize the initial letter, preserve the remaining supplied spelling, acronym/symbol case, and unit case. For example, `Time (ms)`, `Current (kA)`, `RMS current (kA)`.
+
+## Multi-panel captions in MATLAB
+
+Follow the same figure-level language rule as Python. For Chinese, measure the
+axes/group rectangle and its rendered `TightInset` after `drawnow`; with
+inches as the layout unit, position a separate caption text/annotation under
+the lowest X-axis decoration, centered on the group. Keep 0.15–0.22 in to the
+upper decoration and 0.22–0.30 in before the next panel's top frame. Reserve
+space using the tiled layout/axes positions before adding caption annotations.
+For English, place a left-aligned title/annotation above the outer upper-left
+frame with 4–5 pt gap; use sentence case, and reserve the top row for the
+shared legend. Use regular 9–9.5 pt text unless the requested hierarchy
+specifies otherwise. Use the configured Chinese/Latin fonts with separate
+text runs when necessary. Check rendered extents and export previews at
+final figure size; the Python caption helper and its gate do not validate
+MATLAB artists. Do not move existing titles in a read-only audit or silently
+mix title positions.

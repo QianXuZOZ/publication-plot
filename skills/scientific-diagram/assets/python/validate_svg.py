@@ -14,10 +14,10 @@ from pathlib import Path
 import re
 from xml.dom import Node, minidom
 
-VERSION = "1.3.0"
+VERSION = "1.4.0"
 MARK = "pubfig-render-v1:"
 CORE = ("figure_io.py", "svg_math.py", "svg_fonts.py", "svg_clips.py",
-        "svg_nowrap.py", "validate_svg.py")
+        "svg_nowrap.py", "validate_svg.py", "panel_captions.py")
 NS = "http://www.w3.org/2000/svg"
 WJ = "\u2060"
 FORMULA = re.compile(r"(?<!\\)\$.*?(?<!\\)\$", re.S)
