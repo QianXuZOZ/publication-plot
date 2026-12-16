@@ -6,7 +6,7 @@
 已有脚本调用方式保持不变。需要只导出已有排版时，可使用
 `export_figure(fig, path, cfg, restyle=False)`；默认仍重用原有数据图样式。
 复制 Python helper 时需要一起复制 `pubfig.py`、`figure_io.py`、
-`svg_fonts.py`、`svg_clips.py`、`svg_math.py`、`svg_nowrap.py`、`validate_svg.py`、`svg_gate_manifest.json` 和配色目录及许可文件。
+`svg_fonts.py`、`svg_clips.py`、`svg_math.py`、`svg_nowrap.py`、`validate_svg.py`、`panel_captions.py`、`svg_gate_manifest.json` 和配色目录及许可文件。
 
 用于 IEEE、MDPI 等论文图表的 MATLAB 与 Python/matplotlib 绘图规范和工具。默认使用中文标签、Python/matplotlib、`ggsci-aaas` 分类色板、向内刻度，以及宋体（中文）和 Times New Roman（拉丁字符、数字和单位）；新图默认导出 SVG、PNG、PDF。MATLAB 工作流也受支持。
 
@@ -26,7 +26,7 @@ Python 用户也可调用 `recommend_palette(...)` 获取色板建议、原因�
 
 ## 用法示例
 
-Python 运行依赖为 matplotlib 和 NumPy。项目集成时，将 `assets/python/pubfig.py`、`figure_io.py`、`svg_fonts.py`、`svg_clips.py`、`svg_math.py`、`svg_nowrap.py`、`validate_svg.py`、`svg_gate_manifest.json`、`assets/palette-catalog.json` 与 `assets/palette-licenses/` 复制到项目的绘图辅助目录；把辅助目录加入 `PYTHONPATH` 或 `sys.path`。运行时无需单独安装 ggsci、Colorcet、cmcrameri 或 SciencePlots。
+Python 运行依赖为 matplotlib 和 NumPy。项目集成时，将 `assets/python/pubfig.py`、`figure_io.py`、`svg_fonts.py`、`svg_clips.py`、`svg_math.py`、`svg_nowrap.py`、`validate_svg.py`、`panel_captions.py`、`svg_gate_manifest.json`、`assets/palette-catalog.json` 与 `assets/palette-licenses/` 复制到项目的绘图辅助目录；把辅助目录加入 `PYTHONPATH` 或 `sys.path`。运行时无需单独安装 ggsci、Colorcet、cmcrameri 或 SciencePlots。
 
 MATLAB 集成时，将 `assets/matlab/` 中的辅助函数、`assets/palette-catalog.json` 和 `assets/palette-licenses/` 复制到项目的绘图辅助目录，并将该目录加入 MATLAB 路径。保留随附的色板来源和许可说明。
 
@@ -154,7 +154,7 @@ python assets/python/svg_nowrap.py input.svg --output output_nowrap.svg
 
 ## 1.3.0：SVG 强制验收与交付凭证
 
-两个 Python Skill 的共享导出器现在采用“先暂存、归一化、结构验收，后发布”流程。同步复制 `figure_io.py`、`svg_fonts.py`、`svg_clips.py`、`svg_math.py`、`svg_nowrap.py`、`validate_svg.py` 和 `svg_gate_manifest.json`，避免混用旧版 helper。预检检查共享版本和文件哈希。可保留项目原有导出函数、图注和 manifest，但 SVG 阶段须调用 `export_validated_svg()`，不能绕过实际渲染记录和验收。
+两个 Python Skill 的共享导出器现在采用“先暂存、归一化、结构验收，后发布”流程。同步复制 `figure_io.py`、`svg_fonts.py`、`svg_clips.py`、`svg_math.py`、`svg_nowrap.py`、`validate_svg.py`、`panel_captions.py` 和 `svg_gate_manifest.json`，避免混用旧版 helper。预检检查共享版本和文件哈希。可保留项目原有导出函数、图注和 manifest，但 SVG 阶段须调用 `export_validated_svg()`，不能绕过实际渲染记录和验收。
 
 ```bash
 python assets/python/validate_svg.py --preflight assets/python
@@ -165,3 +165,14 @@ python assets/python/validate_svg.py figure.svg --profile diagram
 示意图默认 STIX 数学公式路径化、普通文字可编辑、Office 字体声明、纯矢量、保留裁剪且不防换行；数据图保留原有默认数学文本策略。要求防换行时才启用 U+2060（校验时加 `--no-wrap`）。通过后生成 `figure.svg.validation.json`（含实际渲染事件、策略和 SHA-256）；失败会抛出异常并生成 `figure.svg.validation.failed.json`，结构验收失败不覆盖原已验收图。只有重新导出通过后才清除失败记录。修改最终 SVG、缺失凭证、使用错误版本或不匹配的策略均不能通过复核。
 
 Python 门禁不等同于 Office/Visio 实际显示、字体安装、几何及科学正确性检查；仍须查看预览并报告未验证项。MATLAB/其他后端和历史 SVG 缺少 Matplotlib 实际渲染证据时，只能作结构审计，不应声称通过此门禁。旧图库是参考样例，不是本版本门禁认证的交付文件。
+
+## 1.4.0：子图标题默认位置规范
+
+| 图片语言 | 默认位置 | 间距 |
+| --- | --- | --- |
+| 中文（默认） | 对应子图或子组正下方居中，位于 X 轴刻度及标题之后 | 距上方 X 轴标题 0.15–0.22 in；距下方相邻子图顶框 0.22–0.30 in |
+| 英文 | 对应子图外部左上方左对齐，说明使用 sentence case | 距顶框 4–5 pt；共享顶部图例位于所有顶部子图题上方 |
+
+字号通常 9.0–9.5 pt、常规字重，遵循既有宋体/Times New Roman 字体规范。全图位置统一，显式用户要求优先。英文紧凑内嵌角标仅在明确要求且有足够留白时采用；公式路径化模式下，中文/普通文字与纯 MathText 分为独立 Text。
+
+共享 `panel_captions.py` 提供 `add_panel_captions()`、`remove_panel_captions()` 与 `validate_panel_captions()`。在最终布局后成组注册，默认间距取 0.18 in / 4.5 pt；共用导出器对已注册标题实施位置和碰撞检查。布局不足时调整间距并重新生成，不能挤压坐标轴文字。手工题注及 MATLAB 仍须人工检查最终渲染。此版本的 SVG gate 预检需同步复制新增 helper；旧版本凭证需按新版本重新导出方可通过新版 gate。

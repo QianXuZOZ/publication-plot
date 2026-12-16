@@ -164,7 +164,7 @@ class PublicationChecks(unittest.TestCase):
             shutil.copy2(helper, folder / helper.name)
             shutil.copy2(helper.with_name("svg_fonts.py"), folder / "svg_fonts.py")
             shutil.copy2(helper.with_name("svg_clips.py"), folder / "svg_clips.py")
-            for name in ("figure_io.py", "svg_math.py", "svg_nowrap.py", "validate_svg.py", "svg_gate_manifest.json"):
+            for name in ("figure_io.py", "svg_math.py", "svg_nowrap.py", "validate_svg.py", "panel_captions.py", "svg_gate_manifest.json"):
                 shutil.copy2(helper.with_name(name), folder / name)
             shutil.copy2(catalog, folder / catalog.name)
             result = subprocess.run([sys.executable, "-c",

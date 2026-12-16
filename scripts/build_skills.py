@@ -44,7 +44,7 @@ def copy_or_check(source, target, check):
 def sync_gate_manifest(check=False):
     directory = ROOT / "shared" / "python"
     names = ("figure_io.py", "svg_clips.py", "svg_fonts.py", "svg_math.py",
-             "svg_nowrap.py", "validate_svg.py")
+             "svg_nowrap.py", "validate_svg.py", "panel_captions.py")
     hashes = {}
     for name in names:
         data = (directory / name).read_bytes().replace(b"\r\n", b"\n")

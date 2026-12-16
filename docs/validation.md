@@ -74,3 +74,18 @@ The earlier results above apply to 1.1.0 only. New selective SVG formula export 
 ## Word Joiner follow-up 1.2.1
 
 `tests/test_svg_nowrap.py` adds four standard-library regression tests for plain and mixed labels, existing Word Joiners, protected/positioned/multiline/marked math, unsafe CSS, geometry attributes, non-destructive output and idempotence. The data and diagram export tests also cover the explicit default and forwarding. Local focused tests of the shared normalizer passed; structural checks on the previously supplied DSOGI-PLL and IEEE118 SVGs preserved all element attributes and text after ignoring U+2060 and were idempotent. No private source drawings are added to this public repository. The full repository regression and Windows Visio/Office insertion tests were not run for this change.
+
+## Panel caption follow-up 1.4.0 (2026-12-16)
+
+Eight new regression cases in `tests/test_panel_captions.py` pass: physical
+Chinese/English caption placement, group/region anchors, shared legend,
+mixed Chinese/MathText SVG export, explicit overrides, rejection of excessive
+or insufficient margins, and export-time revalidation/failure reporting.
+The shared root suite passes all 34 cases, including standalone ZIP verification,
+isolated imports and backup-aware installation. The bilingual synthetic preview
+was visually inspected using installed fallback fonts. The data and diagram
+suites pass 33/34 and 7/8 cases respectively: both remaining cases expect the
+unavailable Times New Roman and SimSun fonts in the execution environment.
+MATLAB and actual Office/Visio rendering were not retested. The helper checks
+registered caption bounds, not arbitrary manually placed text or scientific
+meaning. Old 1.3.0 receipts are historical; obtain a new receipt by re-exporting.
