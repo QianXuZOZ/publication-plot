@@ -16,8 +16,9 @@
 
 先区分只读审查、样式调整、问题修复和新图绘制。除非用户明确要求改动某项，现有几何、端点、分支、语义颜色、线宽、标记和字体都应保留。样式任务只改指定的外观；修复任务应局限于已指出的问题，并对照用户提供的模型或源图检查。不要把已有示意图交给数据绘图样式函数处理。
 
-- [SKILL.md](SKILL.md)：默认值、基本用法和保护规则
-- [references/diagram-review.md](references/diagram-review.md)：按图型审查科学含义与修改边界
+- [SKILL.md](SKILL.md)：默认值、基本用法、去信息图化规范和保护规则
+- [references/academic-vector-style.md](references/academic-vector-style.md)：期刊级学术矢量图与相量图制图规范（配色、线型、精确首尾箭头、工程标注与无边框图例模板）
+- [references/diagram-review.md](references/diagram-review.md)：按图型审查科学含义、相量图核查清单与修改边界
 - [references/api-and-export.md](references/api-and-export.md)：Python API、SVG 裁剪、导出和检查
 
 ## 示例

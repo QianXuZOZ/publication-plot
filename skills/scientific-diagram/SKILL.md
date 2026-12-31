@@ -1,11 +1,11 @@
 ---
 name: scientific-diagram
-description: Create, inspect, and revise scientific diagrams such as network, control, algorithm, and technical schematics. Use for connections and layout; use publication-plot for data curves.
+description: Create, inspect, and revise scientific diagrams such as network, control, algorithm, phasor, and technical schematics. Use for connections, vector geometry, and layout; use publication-plot for data curves.
 ---
 
 # Scientific Diagram
 
-Use this skill for topology and network diagrams, control block diagrams, algorithm flows, and technical or electrical schematics. It covers endpoint, branch, and event-layer checks. Use `publication-plot` for data curves and scalar fields when available; drawing a diagram does not require that skill.
+Use this skill for topology and network diagrams, control block diagrams, algorithm flows, 2D phasor diagrams, and technical or electrical schematics. It covers endpoint, branch, geometric head-to-tail accuracy, and event-layer checks. Use `publication-plot` for data curves and scalar fields when available; drawing a diagram does not require that skill.
 
 ## Defaults
 
@@ -15,6 +15,17 @@ Use this skill for topology and network diagrams, control block diagrams, algori
 - Defaults for power and signal colors are black and `#1f77b4`. They are configurable; apply them only when those roles are present. Choose event highlights from supplied meaning and keep them configurable.
 - Enable Visio text no-wrap only when the user explicitly requests 防换行 / no-wrap / preventing automatic line breaks. Keep `svg_visio_no_wrap=False` otherwise, even for an Office/Visio-compatible SVG. When explicitly requested set `svg_visio_no_wrap=True`; insert U+2060 Word Joiner only in safe editable single-line labels at SVG export, after font normalization. Do not insert invisible characters into source labels, PDF or PNG. Preserve marked equations, positioned text, explicit multiline labels and protected elements. Report skipped text and note that copy/search and target-app behavior can differ.
 - Default SVG clip handling is `preserve`. `auto` is opt-in and checks only supported primitive geometry. `remove` is an explicit force operation that warns the appearance may change.
+
+## Academic journal visual style (anti-infographic rule)
+
+Default to a restrained, publication-grade engineering vector style suitable for IEEE Transactions, IET, *Automation of Electric Power Systems* (《电力系统自动化》), and *Proceedings of the CSEE* (《中国电机工程学报》) — looking handcrafted in TikZ/MATLAB/Matplotlib rather than generated as an AI infographic or PPT slide:
+
+- **Pure white, unframed canvas**: use a pure white background (`facecolor="white"`). Do **not** add outer rounded canvas borders, tinted card backgrounds, card-style legend frames, decorative bold in-figure titles, colored conclusion/callout boxes, drop shadows, gradients, 3D effects, or large filled circles/containers unless the user explicitly asks for them.
+- **Print-safe color + line-style pairing**: use low-saturation academic colors paired with distinct line styles so cases remain distinguishable in grayscale printing (e.g., black `#000000` solid for primary/shared quantities, deep blue `#28669A` solid for nominal/in-zone paths, dark red `#B34B47` dashed or contrasting solid for fault/out-of-zone/drifted paths, muted teal `#2A6F5B` dashed for a secondary control trajectory, gray-black `#404040` fine dash-dot for setting boundaries, `#595959` for auxiliary/dimension lines).
+- **Engineering line weights, arrows, and markers**: keep primary phasors/branches at `1.2–1.5 pt` and auxiliary/dimension/projection lines at `0.5–0.8 pt`. Ensure exact head-to-tail arrow contact with zero floating gaps; on dashed vectors, draw a butt-capped dashed shaft with a **solid filled triangular tip** (`Polygon`) rather than letting `FancyArrowPatch` dash the arrowhead outline. Remove oversized decorative vertex markers; mark only explicitly named geometric points (e.g., $P$, $Q_0$) with a small solid black dot. Use fine CAD extension lines, standard dimension arrows, right-angle squares, and circular arcs instead of chunky colored brackets.
+- **Geometry-first layout and borderless legends**: let the core schematic/phasor geometry occupy ~75%–80% of the canvas. Present legends and multi-case parameters as compact, column-aligned, borderless lists without background fill (size dashed legend swatches to an exact symmetric dash pattern). Move narrative explanations or schematic-scale notes into the manuscript figure caption rather than an embedded colored box.
+
+Read [references/academic-vector-style.md](references/academic-vector-style.md) for the full drafting table, typography checks, and exact head-to-tail Matplotlib vector helper pattern.
 
 ## Panel labels / subfigure captions (子图标题)
 
@@ -59,7 +70,7 @@ text. See [the API reference](references/api-and-export.md) for usage, grouped p
 
 Decide whether the user wants a read-only audit, a style change, a repair, or a new diagram. Preserve existing geometry, endpoints, branches, semantic colors, line widths, markers, and fonts unless the user asks to change a specific property. A style request may change only the requested appearance; a repair should stay local to the named defect and be checked against the supplied model or source. Never run an existing diagram through a data-plot styling routine.
 
-Read [references/diagram-review.md](references/diagram-review.md) when checking scientific meaning or changing an existing diagram. Read [references/api-and-export.md](references/api-and-export.md) when using the Python helper or exporting a figure.
+Read [references/diagram-review.md](references/diagram-review.md) when checking scientific meaning or changing an existing diagram. Read [references/api-and-export.md](references/api-and-export.md) when using the Python helper or exporting a figure. Read [references/academic-vector-style.md](references/academic-vector-style.md) when drawing or restyling phasor diagrams, mechanism figures, or journal schematics.
 
 ## Python helper
 
